@@ -7,6 +7,7 @@ import { currentSessionMode } from './modules/session-mode-aware.js';
 import { ShutdownTimerIndicator } from './modules/menu-item.js';
 import { logDebug } from './modules/util.js';
 import { addExternalIndicator } from './modules/quicksettings.js';
+import { addToPowerMenu } from './modules/power-menu.js';
 import { InjectionTracker } from './modules/injection.js';
 import { ShutdownTimerDBus } from './dbus-service/shutdown-timer-dbus.js';
 
@@ -35,6 +36,12 @@ export default class ShutdownTimer extends Extension {
     this._tracker = new InjectionTracker();
     addExternalIndicator(this._tracker, indicator);
 
+    // Add the power menu timer to the system menu (hidden unless enabled)
+    const [timerItem] = indicator.quickSettingsItems;
+    this._cancelPowerMenu = addToPowerMenu(timerItem.powerMenu, () =>
+      timerItem._sync()
+    );
+
     this._indicator = indicator;
 
     logDebug(`[ENABLE-DONE] '${currentSessionMode()}'`);
@@ -45,6 +52,8 @@ export default class ShutdownTimer extends Extension {
     // When the `unlock-dialog` is active, the quicksettings indicator and item
     // should remain visible.
     logDebug(`[DISABLE] '${currentSessionMode()}'`);
+    this._cancelPowerMenu();
+    this._cancelPowerMenu = null;
     this._tracker.clearAll();
     this._tracker = null;
 

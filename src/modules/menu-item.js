@@ -11,6 +11,7 @@ import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
 import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js';
 
 import { InfoFetcher } from './info-fetcher.js';
+import { PowerMenuTimer } from './power-menu.js';
 import { Textbox } from './text-box.js';
 import { gettext as _, ngettext as _n, pgettext as C_ } from './translation.js';
 import * as SessionModeAware from './session-mode-aware.js';
@@ -162,6 +163,9 @@ const ShutdownTimerItem = GObject.registerClass(
       this.wakeItems.forEach(item => {
         this.menu.addMenuItem(item);
       });
+      // shutdown timer in the system (power) menu, used instead of this tile
+      this.powerMenu = new PowerMenuTimer({ item: this, settings });
+
       this._updateWakeModeItem();
       this._updateSwitchLabel();
 
@@ -189,7 +193,13 @@ const ShutdownTimerItem = GObject.registerClass(
           () => this._updateWakeModeItem(),
         ],
         [['shutdown-slider-value'], () => this._updateSlider('shutdown')],
-        [['wake-slider-value'], () => this._updateSlider('wake')],
+        [
+          ['wake-slider-value'],
+          () => {
+            this._updateSlider('wake');
+            this.powerMenu.updateWakeSlider();
+          },
+        ],
         [
           [
             'show-wake-items-value',
@@ -198,6 +208,7 @@ const ShutdownTimerItem = GObject.registerClass(
             'show-wake-slider-value',
             'show-shutdown-indicator-value',
             'show-settings-value',
+            'show-power-menu-value',
           ],
           () => this._sync(),
         ],
@@ -213,6 +224,7 @@ const ShutdownTimerItem = GObject.registerClass(
       this.connect('destroy', () => {
         unobserveForegroundActive(this);
         clearInterval(tickHandlerId);
+        this.powerMenu.destroy();
         settingsHandlerIds.forEach(handlerId => {
           this._settings.disconnect(handlerId);
         });
@@ -245,6 +257,9 @@ const ShutdownTimerItem = GObject.registerClass(
 
       this.switcherSettingsButton.visible =
         foregroundActive() && this._settings.get_boolean('show-settings-value');
+
+      // Hide this tile only when the timer is shown in the power menu
+      this.visible = !(this.powerMenu.attached && this.powerMenu.enabled);
 
       this.updateShutdownInfo();
     }
@@ -308,6 +323,7 @@ const ShutdownTimerItem = GObject.registerClass(
         this._updateWakeModeItem();
       }
       this._updateSubtitle();
+      this.powerMenu.sync();
     }
 
     // update timer value if slider has changed
@@ -375,7 +391,7 @@ const ShutdownTimerItem = GObject.registerClass(
     _updateWakeModeItem() {
       const minutes = getSliderMinutesFromSettings(this._settings, 'wake');
       const abs = this._settings.get_boolean('show-wake-absolute-timer-value');
-      this.wakeModeItem.label.text = (
+      const text = (
         abs
           ? C_('WakeButtonText', '%s at %s')
           : C_('WakeButtonText', '%s after %s')
@@ -389,6 +405,8 @@ const ShutdownTimerItem = GObject.registerClass(
               m => _n('%s minute', '%s minutes', m)
             )
       );
+      this.wakeModeItem.label.text = text;
+      this.powerMenu?.updateWakeModeItem(text);
     }
 
     _onShowSliderChanged(settingsPrefix) {

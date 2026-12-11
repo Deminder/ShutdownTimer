@@ -6,15 +6,15 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Shutdown Timer 55\n"
+"Project-Id-Version: Shutdown Timer 56\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 21:07+0200\n"
+"POT-Creation-Date: 2026-12-11 11:07+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
@@ -46,7 +46,7 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
-#: src/dbus-service/action.js:195 src/ui/prefs.ui:239 src/ui/prefs.ui:442
+#: src/dbus-service/action.js:195 src/ui/prefs.ui:239 src/ui/prefs.ui:472
 msgid "Wake"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgctxt "StartSchedulePopup"
 msgid "%s in %s"
 msgstr ""
 
-#: src/dbus-service/timer.js:109 src/modules/menu-item.js:388
+#: src/dbus-service/timer.js:109 src/modules/menu-item.js:404
 #: src/modules/schedule-info.js:123
 #, javascript-format
 msgid "%s hour"
@@ -120,7 +120,7 @@ msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/dbus-service/timer.js:110 src/modules/menu-item.js:389
+#: src/dbus-service/timer.js:110 src/modules/menu-item.js:405
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -177,49 +177,51 @@ msgstr ""
 msgid "uninstall"
 msgstr ""
 
-#: src/modules/menu-item.js:84 src/modules/menu-item.js:301
+#: src/modules/menu-item.js:85 src/modules/menu-item.js:316
+#: src/modules/power-menu.js:135
 msgid "Shutdown Timer"
 msgstr ""
 
-#: src/modules/menu-item.js:119
+#: src/modules/menu-item.js:120 src/modules/power-menu.js:148
 msgid "Settings"
 msgstr ""
 
-#: src/modules/menu-item.js:271
+#: src/modules/menu-item.js:286
 msgid "now"
 msgstr ""
 
-#: src/modules/menu-item.js:346 src/modules/menu-item.js:385
+#: src/modules/menu-item.js:362 src/modules/menu-item.js:401
+#: src/modules/power-menu.js:251
 msgctxt "absolute time notation"
 msgid "%a, %R"
 msgstr ""
 
-#: src/modules/menu-item.js:349
+#: src/modules/menu-item.js:365
 #, javascript-format
 msgid "%s hr"
 msgid_plural "%s hrs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/modules/menu-item.js:350 src/modules/schedule-info.js:129
+#: src/modules/menu-item.js:366 src/modules/schedule-info.js:129
 #, javascript-format
 msgid "%s min"
 msgid_plural "%s mins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/modules/menu-item.js:356
+#: src/modules/menu-item.js:372
 #, javascript-format
 msgid "%s (protect)"
 msgstr ""
 
-#: src/modules/menu-item.js:380
+#: src/modules/menu-item.js:396
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s at %s"
 msgstr ""
 
-#: src/modules/menu-item.js:381
+#: src/modules/menu-item.js:397
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s after %s"
@@ -244,6 +246,22 @@ msgid "%s sec"
 msgid_plural "%s secs"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/prefs.js:152
+msgid "Below “Log Out”"
+msgstr ""
+
+#: src/prefs.js:153
+msgid "Above “Log Out”"
+msgstr ""
+
+#: src/prefs.js:154
+msgid "Below “Power Off”"
+msgstr ""
+
+#: src/prefs.js:155
+msgid "At the top"
+msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
@@ -360,94 +378,124 @@ msgid "Show/hide settings button in widget."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
-#: src/ui/prefs.ui:404
-msgid "Show shutdown slider"
+#: src/ui/prefs.ui:385
+msgid "Show timer in power menu"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:92
-msgid "Show/hide shutdown slider in widget."
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
-#: src/ui/prefs.ui:458
-msgid "Show wake slider"
-msgstr ""
-
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
-msgid "Show/hide wake slider in widget."
+msgid ""
+"Show the shutdown timer in the power menu below \"Log Out\" instead of a "
+"quick settings tile."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:103
-msgid "Show all wake items"
+msgid "Timer position in power menu"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:104
-msgid "Show/hide all wake items in widget."
+msgid ""
+"Where the timer is shown in the power menu: at the bottom (below \"Log "
+"Out\"), above \"Log Out\", below \"Power Off\", or at the top."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
+#: src/ui/prefs.ui:403
+msgid "Separator line in power menu"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:110
+msgid "Show a line between the timer and the other items in the power menu."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
+#: src/ui/prefs.ui:434
+msgid "Show shutdown slider"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:116
+msgid "Show/hide shutdown slider in widget."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
+#: src/ui/prefs.ui:488
+msgid "Show wake slider"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:122
+msgid "Show/hide wake slider in widget."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
+msgid "Show all wake items"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:128
+msgid "Show/hide all wake items in widget."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
 #: src/ui/prefs.ui:372
 msgid "Show notification text boxes"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:110
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:134
 msgid "Show/hide notification text boxes on screen."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
 msgid "Root mode"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:116
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:140
 msgid ""
 "Set root mode on/off. In root mode powering off is done via 'pkexec' and "
 "'shutdown' terminal command."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
 #: src/ui/prefs.ui:122
 msgid "Show end-session dialog"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:122
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:146
 msgid ""
 "Show the end-session dialog for reboot and shutdown if screensaver is "
 "inactive."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
 msgid "Shown shutdown modes"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:128
-#: src/ui/prefs.ui:390
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:152
+#: src/ui/prefs.ui:420
 msgid ""
 "Comma-separated shutdown modes which are shown in the popup menu (p: "
 "poweroff, s: suspend, r: reboot)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:157
 #: src/ui/prefs.ui:116
 msgid "Use mode"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:134
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:158
 #: src/ui/prefs.ui:117
 msgid "Mode to use for timer action"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
-#: src/ui/prefs.ui:416
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
+#: src/ui/prefs.ui:446
 msgid "Show shutdown indicator"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:140
-#: src/ui/prefs.ui:417
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:164
+#: src/ui/prefs.ui:447
 msgid "Shows the remaining time until shutdown action"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:146
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:170
 msgid "Last selected page in the preferences."
 msgstr ""
 
@@ -512,7 +560,7 @@ msgstr ""
 msgid "Install output"
 msgstr ""
 
-#: src/ui/prefs.ui:109 src/ui/prefs.ui:386
+#: src/ui/prefs.ui:109 src/ui/prefs.ui:416
 msgid "Shutdown"
 msgstr ""
 
@@ -580,18 +628,28 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/ui/prefs.ui:389
+#: src/ui/prefs.ui:386
+msgid ""
+"Shows a timer slider in the power menu instead of a quick settings tile. "
+"Moving the slider to 0 stops the timer."
+msgstr ""
+
+#: src/ui/prefs.ui:397
+msgid "Position in power menu"
+msgstr ""
+
+#: src/ui/prefs.ui:419
 msgid "Show shutdown items"
 msgstr ""
 
-#: src/ui/prefs.ui:429
+#: src/ui/prefs.ui:459
 msgid "Absolute shutdown time selection"
 msgstr ""
 
-#: src/ui/prefs.ui:446
+#: src/ui/prefs.ui:476
 msgid "Show wake items"
 msgstr ""
 
-#: src/ui/prefs.ui:470
+#: src/ui/prefs.ui:500
 msgid "Absolute wake time selection"
 msgstr ""
