@@ -27,3 +27,12 @@
 .settings-button > StIcon {
   icon-size: 15px;
 }
+
+.power-menu-timer-row {
+  spacing: 12px;
+}
+
+.power-menu-timer-label {
+  text-align: right;
+  font-feature-settings: 'tnum';
+}

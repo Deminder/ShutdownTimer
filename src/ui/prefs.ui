@@ -379,6 +379,36 @@ DONE test</property>
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Show timer in power menu</property>
+            <property name="subtitle" translatable="yes">Shows a timer slider in the power menu instead of a quick settings tile. Moving the slider to 0 stops the timer.</property>
+            <property name="activatable-widget">show_power_menu_switch</property>
+            <child>
+              <object class="GtkSwitch" id="show_power_menu_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="power_menu_position_combo">
+            <property name="title" translatable="yes">Position in power menu</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Separator line in power menu</property>
+            <property name="activatable-widget">show_power_menu_separator_switch</property>
+            <child>
+              <object class="GtkSwitch" id="show_power_menu_separator_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
     <child>

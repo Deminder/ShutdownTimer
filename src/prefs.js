@@ -14,6 +14,7 @@ import {
   supportedActions,
 } from './dbus-service/action.js';
 import { logDebug, Idle } from './modules/util.js';
+import { gettext as _ } from './modules/translation.js';
 
 const templateComponents = {
   shutdown: {
@@ -34,6 +35,9 @@ const templateComponents = {
   },
   display: {
     'show-settings': 'switch',
+    'show-power-menu': 'switch',
+    'power-menu-position': 'combo',
+    'show-power-menu-separator': 'switch',
     'show-shutdown-mode': 'buffer',
     'show-shutdown-slider': 'switch',
     'show-shutdown-indicator': 'switch',
@@ -143,6 +147,32 @@ export default class ShutdownTimerPreferences extends ExtensionPreferences {
     updateComboRow();
   }
 
+  initPowerMenuPositionCombo(settings, comp) {
+    const positions = [
+      ['bottom', _('Below “Log Out”')],
+      ['above-log-out', _('Above “Log Out”')],
+      ['below-power-off', _('Below “Power Off”')],
+      ['top', _('At the top')],
+    ];
+    comp.model = Gtk.StringList.new(positions.map(([, label]) => label));
+    const update = () => {
+      const index = positions.findIndex(
+        ([id]) => id === settings.get_string('power-menu-position-value')
+      );
+      if (index >= 0 && comp.selected !== index) comp.selected = index;
+    };
+    comp.connect('notify::selected', () => {
+      const [id] = positions[comp.selected] ?? [];
+      if (id) settings.set_string('power-menu-position-value', id);
+    });
+    const handlerId = settings.connect(
+      'changed::power-menu-position-value',
+      () => update()
+    );
+    comp.connect('destroy', () => settings.disconnect(handlerId));
+    update();
+  }
+
   initPage(pageName, builder, settings) {
     if (pageName in templateComponents) {
       for (const [baseName, component] of Object.entries(
@@ -157,6 +187,8 @@ export default class ShutdownTimerPreferences extends ExtensionPreferences {
         }
         if (compId === 'shutdown_mode_combo') {
           this.initShutdownModeCombo(settings, comp);
+        } else if (compId === 'power_menu_position_combo') {
+          this.initPowerMenuPositionCombo(settings, comp);
         } else {
           settings.bind(
             settingsName,
@@ -178,15 +210,40 @@ export default class ShutdownTimerPreferences extends ExtensionPreferences {
           ].includes(compId)
         )
           this.switchDependsOnSetting(comp, settings, 'show-wake-items-value');
+
+        if (
+          [
+            'power_menu_position_combo',
+            'show_power_menu_separator_switch',
+          ].includes(compId)
+        )
+          this.switchDependsOnSetting(comp, settings, 'show-power-menu-value');
+
+        // The power menu has its own slider and no shutdown items
+        if (
+          ['show_shutdown_mode_buffer', 'show_shutdown_slider_switch'].includes(
+            compId
+          )
+        )
+          this.switchDependsOnSetting(
+            compId === 'show_shutdown_mode_buffer'
+              ? builder.get_object('show_shutdown_mode_entry')
+              : comp,
+            settings,
+            'show-power-menu-value',
+            true
+          );
       }
     }
   }
 
-  switchDependsOnSetting(comp, settings, settingsName) {
+  switchDependsOnSetting(comp, settings, settingsName, inverted = false) {
     const update = () => {
-      const active = settings.get_boolean(settingsName);
+      const active = settings.get_boolean(settingsName) !== inverted;
       comp.sensitive = active;
-      const row = comp.get_parent().get_parent();
+      // A combo row is the row itself, other widgets sit inside a row
+      const row =
+        comp instanceof Gtk.ListBoxRow ? comp : comp.get_parent().get_parent();
       row.sensitive = active;
     };
     const handlerId = settings.connect(`changed::${settingsName}`, () =>
