@@ -3,7 +3,11 @@
 
 import GLib from 'gi://GLib';
 import { gettext as _, ngettext as _n, pgettext as C_ } from './translation.js';
-import { mapLegacyAction, untilText } from '../dbus-service/action.js';
+import {
+  actionLabel,
+  mapLegacyAction,
+  untilText,
+} from '../dbus-service/action.js';
 
 export class ScheduleInfo {
   constructor({ mode = '?', deadline = -1, external = false }) {
@@ -147,4 +151,42 @@ export function longDurationString(minutes, hrFmt, minFmt) {
 
 export function absoluteTimeString(minutes, timeFmt) {
   return GLib.DateTime.new_now_local().add_minutes(minutes).format(timeFmt);
+}
+
+/**
+ * The shutdown time set by the shutdown slider, as a duration or a time.
+ *
+ * @param {object} settings the extension settings
+ */
+export function shutdownTimeString(settings) {
+  const minutes = Math.abs(getSliderMinutesFromSettings(settings, 'shutdown'));
+  return settings.get_boolean('show-shutdown-absolute-timer-value')
+    ? absoluteTimeString(minutes, C_('absolute time notation', '%a, %R'))
+    : longDurationString(
+        minutes,
+        h => _n('%s hr', '%s hrs', h),
+        m => _n('%s min', '%s mins', m)
+      );
+}
+
+/**
+ * The wake time set by the wake slider, for example "Wake after 2 hours".
+ *
+ * @param {object} settings the extension settings
+ */
+export function wakeTimeString(settings) {
+  const minutes = getSliderMinutesFromSettings(settings, 'wake');
+  const abs = settings.get_boolean('show-wake-absolute-timer-value');
+  return (
+    abs ? C_('WakeButtonText', '%s at %s') : C_('WakeButtonText', '%s after %s')
+  ).format(
+    actionLabel('wake'),
+    abs
+      ? absoluteTimeString(minutes, C_('absolute time notation', '%a, %R'))
+      : longDurationString(
+          minutes,
+          h => _n('%s hour', '%s hours', h),
+          m => _n('%s minute', '%s minutes', m)
+        )
+  );
 }

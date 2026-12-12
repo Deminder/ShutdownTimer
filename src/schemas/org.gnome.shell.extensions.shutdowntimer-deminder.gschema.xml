@@ -89,25 +89,18 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <key type="b" name="show-power-menu-value">
       <default>false</default>
       <summary>Show timer in power menu</summary>
-      <description>Show the shutdown timer in the power menu below "Log Out" instead of a quick settings tile.</description>
+      <description>Show the shutdown timer in the power menu instead of a quick settings tile.</description>
     </key>
 
     <key type="s" name="power-menu-position-value">
       <choices>
-        <choice value="bottom" />
-        <choice value="above-log-out" />
-        <choice value="below-power-off" />
         <choice value="top" />
+        <choice value="below-power-off" />
+        <choice value="bottom" />
       </choices>
       <default>"bottom"</default>
       <summary>Timer position in power menu</summary>
-      <description>Where the timer is shown in the power menu: at the bottom (below "Log Out"), above "Log Out", below "Power Off", or at the top.</description>
-    </key>
-
-    <key type="b" name="show-power-menu-separator-value">
-      <default>true</default>
-      <summary>Separator line in power menu</summary>
-      <description>Show a line between the timer and the other items in the power menu.</description>
+      <description>Where the timer is shown in the power menu: at the top, below "Power Off", or at the bottom.</description>
     </key>
 
     <key type="b" name="show-shutdown-slider-value">

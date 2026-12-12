@@ -1,46 +1,57 @@
 // SPDX-FileCopyrightText: 2026 Melih Cimen
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import GLib from 'gi://GLib';
-import St from 'gi://St';
-import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
 
-import { gettext as _, pgettext as C_ } from './translation.js';
-import {
-  durationString,
-  getSliderMinutesFromSettings,
-} from './schedule-info.js';
-import { foregroundActive } from './session-mode-aware.js';
-import { WAKE_ACTIONS, actionLabel } from '../dbus-service/action.js';
-
-// Delay after a keyboard or scroll change before (re)starting the timer
-const APPLY_DELAY_MS = 700;
+import { TimerControls, destroySection } from './timer-controls.js';
 
 /**
- * Shutdown timer controls for the system (power) menu, shown below "Log Out".
+ * Shutdown timer controls in the system (power) menu,
+ * used instead of the quick settings tile.
  *
- * Moving the shutdown slider away from 0 starts the timer with the selected
- * shutdown mode. Moving it back to 0 stops the timer.
- * The wake items are the same as in the quick settings menu.
+ * Shows the same controls as the quick settings menu. The power menu has no
+ * header, so the switch label shows the scheduled shutdown while the timer
+ * runs, and a line above it shows the scheduled wake.
+ *
+ * Signals: `shutdown` (shutdown, action), `wake` (wake), `open-preferences`
  */
-export class PowerMenuTimer extends PopupMenu.PopupMenuSection {
-  constructor({ item, settings }) {
+export class PowerMenuItem extends PopupMenu.PopupMenuSection {
+  constructor({ settings }) {
     super();
-    this._item = item;
     this._settings = settings;
-    this._dragging = false;
-    this._updating = false;
-    this._applyTimeoutId = 0;
+    this._info = null;
     this.attached = false;
     this._menu = null;
     this._separator = null;
+    this._menuHandlerId = 0;
+    this._settingsHandlerIds = [];
 
-    this.addMenuItem(this._createShutdownRow());
-    this._wakeItems = this._createWakeItems();
-    this._wakeItems.forEach(wakeItem => this.addMenuItem(wakeItem));
+    this._statusItem = new PopupMenu.PopupMenuItem('', { activate: false });
+    this._statusItem.visible = false;
+    this.addMenuItem(this._statusItem);
+
+    this.controls = new TimerControls({ settings, showStatus: true });
+    this.controls.connect('shutdown', (__, shutdown, action) =>
+      this.emit('shutdown', shutdown, action)
+    );
+    this.controls.connect('wake', (__, wake) => this.emit('wake', wake));
+    this.controls.connect('open-preferences', () => {
+      Main.panel.closeQuickSettings();
+      this.emit('open-preferences');
+    });
+    this.addMenuItem(this.controls);
+
+    this._tickHandlerId = setInterval(() => {
+      if (this._info && this.enabled) this.update(this._info);
+    }, 1000);
+
+    // The power menu may be destroyed first (when logging out)
+    this._actorDestroyed = false;
+    this.actor.connect('destroy', () => {
+      this._actorDestroyed = true;
+      this._disconnect();
+    });
   }
 
   get enabled() {
@@ -56,25 +67,70 @@ export class PowerMenuTimer extends PopupMenu.PopupMenuSection {
     this._menu = menu;
     menu.addMenuItem(this);
     this.attached = true;
-    this._placementHandlerIds = [
+    this._settingsHandlerIds = [
       'show-power-menu-value',
       'power-menu-position-value',
-      'show-power-menu-separator-value',
+      'show-wake-items-value',
+      'show-shutdown-mode-value',
+      'show-shutdown-slider-value',
+      'show-wake-slider-value',
     ].map(key =>
       this._settings.connect(`changed::${key}`, () => this._place())
     );
+    // Visible items may change while the menu is closed
+    this._menuHandlerId = menu.connect('open-state-changed', (__, open) => {
+      if (open) this._place();
+    });
     this._place();
+  }
+
+  /**
+   * Show the scheduled shutdown and wake.
+   *
+   * @param {object} info the schedule info of `ShutdownTimerIndicator`
+   */
+  update(info) {
+    this._info = info;
+    this.controls.update(info);
+    this._updateStatus();
+  }
+
+  _updateStatus() {
+    if (!this._info || !this.enabled) return;
+    const text = this._info.externalWake.label;
+    this._statusItem.label.text = text;
+    if (this._statusItem.visible !== !!text) {
+      this._statusItem.visible = !!text;
+      // One more or one less line may change the need for a separator
+      if (this.attached) this._place();
+    }
+  }
+
+  // A separator line is needed for more than one line, or below "Log Out"
+  get _needsSeparator() {
+    if (!this.enabled) return false;
+    if (this._settings.get_string('power-menu-position-value') === 'bottom')
+      return true;
+    const lines = [this._statusItem, ...this.controls._getMenuItems()].filter(
+      i => i.visible && !(i instanceof PopupMenu.PopupSeparatorMenuItem)
+    );
+    return lines.length > 1;
   }
 
   // Move the timer and its separator line to the chosen position
   _place() {
-    const showSeparator =
-      this.enabled &&
-      this._settings.get_boolean('show-power-menu-separator-value');
-    if (showSeparator && !this._separator) {
-      this._separator = new PopupMenu.PopupSeparatorMenuItem();
-      this._menu.addMenuItem(this._separator);
-    } else if (!showSeparator && this._separator) {
+    this.actor.visible = this.enabled;
+    this._updateStatus();
+
+    const needsSeparator = this._needsSeparator;
+    if (needsSeparator && !this._separator) {
+      const separator = new PopupMenu.PopupSeparatorMenuItem();
+      separator.connect('destroy', () => {
+        if (this._separator === separator) this._separator = null;
+      });
+      this._separator = separator;
+      this._menu.addMenuItem(separator);
+    } else if (!needsSeparator && this._separator) {
       // GNOME shows separators again when the menu opens, so remove it
       this._separator.destroy();
       this._separator = null;
@@ -95,9 +151,6 @@ export class PowerMenuTimer extends PopupMenu.PopupMenuSection {
       lineAbove = false;
     } else if (position === 'below-power-off' && lineIndex >= 0) {
       anchor = items[lineIndex];
-    } else if (position === 'above-log-out' && lineIndex >= 0) {
-      anchor = items[lineIndex + 1] ?? null;
-      lineAbove = false;
     }
 
     const actors = (
@@ -118,225 +171,50 @@ export class PowerMenuTimer extends PopupMenu.PopupMenuSection {
       .forEach(i => this._menu._updateSeparatorVisibility(i));
   }
 
-  _createShutdownRow() {
-    const row = new PopupMenu.PopupBaseMenuItem({
-      activate: false,
-      style_class: 'power-menu-timer-row',
-    });
-    row.add_child(
-      new St.Icon({
-        icon_name: 'system-shutdown-symbolic',
-        style_class: 'popup-menu-icon',
-      })
-    );
-    const slider = new Slider.Slider(0);
-    slider.x_expand = true;
-    slider.y_align = Clutter.ActorAlign.CENTER;
-    slider.accessible_name = _('Shutdown Timer');
-    row.add_child(slider);
-
-    this._label = new St.Label({
-      y_align: Clutter.ActorAlign.CENTER,
-      style_class: 'power-menu-timer-label',
-    });
-    row.add_child(this._label);
-
-    this._settingsButton = new St.Button({
-      reactive: true,
-      can_focus: true,
-      track_hover: true,
-      accessible_name: _('Settings'),
-      style_class: 'icon-button settings-button',
-      child: new St.Icon({ icon_name: 'applications-system-symbolic' }),
-    });
-    this._settingsButton.connect('clicked', () => {
-      Main.panel.closeQuickSettings();
-      this._item.emit('open-preferences');
-    });
-    row.add_child(this._settingsButton);
-
-    // Keyboard and scroll on the row move the slider
-    row.connect('key-press-event', (__, event) =>
-      slider.emit('key-press-event', event)
-    );
-    row.connect('scroll-event', (__, event) =>
-      slider.emit('scroll-event', event)
-    );
-
-    slider.connect('drag-begin', () => {
-      this._dragging = true;
-      this._clearApplyTimeout();
-    });
-    slider.connect('drag-end', () => {
-      this._dragging = false;
-      this._apply();
-    });
-    slider.connect('notify::value', () => {
-      if (this._updating) return;
-      if (slider.value > 0)
-        this._settings.set_double('shutdown-slider-value', slider.value * 100);
-      this._updateLabel();
-      if (!this._dragging) {
-        this._clearApplyTimeout();
-        this._applyTimeoutId = GLib.timeout_add(
-          GLib.PRIORITY_DEFAULT,
-          APPLY_DELAY_MS,
-          () => {
-            this._applyTimeoutId = 0;
-            this._apply();
-            return GLib.SOURCE_REMOVE;
-          }
-        );
-      }
-    });
-    this._slider = slider;
-    return row;
-  }
-
-  _createWakeItems() {
-    const [sliderItem, slider] = this._item._createSliderItem('wake');
-    this._wakeSliderItem = sliderItem;
-    this._wakeSlider = slider;
-    const modeItems = Object.keys(WAKE_ACTIONS).map(action => {
-      const modeItem = new PopupMenu.PopupMenuItem(actionLabel(action));
-      if (action === 'wake') this._wakeModeItem = modeItem;
-      modeItem.connect('activate', () =>
-        this._item.emit('wake', action === 'wake')
-      );
-      return modeItem;
-    });
-    return [new PopupMenu.PopupSeparatorMenuItem(), sliderItem, ...modeItems];
-  }
-
-  // Less than one minute counts as off: never start an instant shutdown
-  get _sliderOn() {
-    return (
-      this._slider.value > 0 &&
-      getSliderMinutesFromSettings(this._settings, 'shutdown') >= 1
-    );
-  }
-
-  get _changing() {
-    return this._dragging || this._applyTimeoutId !== 0;
-  }
-
-  _apply() {
-    this._clearApplyTimeout();
-    const schedule = this._item.info.internalShutdown;
-    if (this._sliderOn) {
-      this._item.emit('shutdown', true, schedule.mode);
-    } else if (schedule.scheduled) {
-      this._item.emit('shutdown', false, schedule.mode);
+  _disconnect() {
+    clearInterval(this._tickHandlerId);
+    this._settingsHandlerIds.forEach(id => this._settings.disconnect(id));
+    this._settingsHandlerIds = [];
+    if (this._menuHandlerId) {
+      this._menu.disconnect(this._menuHandlerId);
+      this._menuHandlerId = 0;
     }
-    this.sync();
-  }
-
-  _clearApplyTimeout() {
-    if (this._applyTimeoutId) {
-      GLib.source_remove(this._applyTimeoutId);
-      this._applyTimeoutId = 0;
-    }
-  }
-
-  _updateLabel() {
-    const schedule = this._item.info.internalShutdown;
-    if (this._changing) {
-      this._label.text = this._sliderOn ? this._item.shutdownTimeStr : '';
-    } else if (schedule.scheduled) {
-      this._label.text = this._settings.get_boolean(
-        'show-shutdown-absolute-timer-value'
-      )
-        ? GLib.DateTime.new_from_unix_utc(schedule.deadline)
-            .to_local()
-            .format(C_('absolute time notation', '%a, %R'))
-        : durationString(schedule.secondsLeft);
-    } else {
-      this._label.text = '';
-    }
-    // Give the slider the full width while no time is shown
-    this._label.visible = this._label.text !== '';
-  }
-
-  /**
-   * Update the slider position, label and visible items.
-   */
-  sync() {
-    this.actor.visible = this.enabled;
-    if (!this._changing) {
-      // The slider shows the timer value only while the timer runs
-      const schedule = this._item.info.internalShutdown;
-      this._updating = true;
-      this._slider.value = schedule.scheduled
-        ? this._settings.get_double('shutdown-slider-value') / 100
-        : 0;
-      this._updating = false;
-    }
-    this._updateLabel();
-
-    this._settingsButton.visible =
-      foregroundActive() && this._settings.get_boolean('show-settings-value');
-
-    const showWake = this._settings.get_boolean('show-wake-items-value');
-    this._wakeItems.forEach(wakeItem => {
-      wakeItem.visible = showWake;
-    });
-    this._wakeSliderItem.visible =
-      showWake && this._settings.get_boolean('show-wake-slider-value');
-  }
-
-  updateWakeSlider() {
-    this._wakeSlider.value =
-      this._settings.get_double('wake-slider-value') / 100.0;
-  }
-
-  updateWakeModeItem(text) {
-    this._wakeModeItem.label.text = text;
   }
 
   destroy() {
-    this._clearApplyTimeout();
-    this._placementHandlerIds?.forEach(id => this._settings.disconnect(id));
-    this._placementHandlerIds = null;
+    if (this._destroyed) return;
+    this._destroyed = true;
+    this._disconnect();
     this._separator?.destroy();
-    this._separator = null;
-    super.destroy();
+    this.controls.destroy();
+    destroySection(this, () => super.destroy());
   }
 }
 
 /**
- * Add the power menu timer to the system (power) menu.
+ * Add the power menu item to the system (power) menu.
  *
  * Quick settings may not be set up yet when the extension is enabled,
  * so this waits for the system menu for up to 10 seconds.
  *
+ * @param {PowerMenuItem} powerMenuItem the item to add
+ * @param {Function} onAttached called after the item was added
  * @returns {Function} cancels the wait if it is still running
  */
-export function addToPowerMenu(powerMenuTimer, onAttached) {
-  let tries = 0;
-  let timeoutId = 0;
+export function addToPowerMenu(powerMenuItem, onAttached) {
   const attach = () => {
     const menu =
       Main.panel.statusArea.quickSettings?._system?._systemItem?.menu;
-    if (menu) {
-      powerMenuTimer.attach(menu);
-      onAttached();
-      return true;
-    }
-    return false;
+    if (!menu) return false;
+    powerMenuItem.attach(menu);
+    onAttached();
+    return true;
   };
-  if (!attach()) {
-    timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
-      if (attach() || ++tries >= 100) {
-        timeoutId = 0;
-        return GLib.SOURCE_REMOVE;
-      }
-      return GLib.SOURCE_CONTINUE;
-    });
-  }
-  return () => {
-    if (timeoutId) {
-      GLib.source_remove(timeoutId);
-      timeoutId = 0;
-    }
-  };
+  if (attach()) return () => {};
+
+  let tries = 0;
+  const intervalId = setInterval(() => {
+    if (attach() || ++tries >= 100) clearInterval(intervalId);
+  }, 100);
+  return () => clearInterval(intervalId);
 }

@@ -6,44 +6,32 @@ import St from 'gi://St';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
 import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js';
 
 import { InfoFetcher } from './info-fetcher.js';
-import { PowerMenuTimer } from './power-menu.js';
+import { PowerMenuItem, addToPowerMenu } from './power-menu.js';
 import { Textbox } from './text-box.js';
-import { gettext as _, ngettext as _n, pgettext as C_ } from './translation.js';
+import { TimerControls } from './timer-controls.js';
+import { gettext as _ } from './translation.js';
 import * as SessionModeAware from './session-mode-aware.js';
-import { getShutdownScheduleFromSettings } from './schedule-info.js';
 import {
   ShutdownTimerName,
   ShutdownTimerObjectPath,
 } from '../dbus-service/shutdown-timer-dbus.js';
 
 import {
-  foregroundActive,
-  observeForegroundActive,
-  unobserveForegroundActive,
-} from './session-mode-aware.js';
-import {
   durationString,
-  longDurationString,
-  absoluteTimeString,
-  getSliderMinutesFromSettings,
+  getShutdownScheduleFromSettings,
+  shutdownTimeString,
   ScheduleInfo,
 } from './schedule-info.js';
 
 import { logDebug, proxyPromise } from './util.js';
-import {
-  WAKE_ACTIONS,
-  actionLabel,
-  ACTIONS,
-  mapLegacyAction,
-} from '../dbus-service/action.js';
+import { actionLabel } from '../dbus-service/action.js';
 
 /**
- * The ShutdownTimerItem controls wake/shutdown action time and mode.
+ * The ShutdownTimerItem controls wake/shutdown action time and mode
+ * with the `TimerControls` in its menu.
  * Additionally, it shows wake and external/internal shutdown schedules.
  *
  * The external schedule of the `shutdown` command is fetched by the InfoFetcher.
@@ -91,83 +79,19 @@ const ShutdownTimerItem = GObject.registerClass(
       };
       this._settings = settings;
       this.shutdownTimerIcon = gicon;
-      this._updatingSwitcherState = false;
 
-      // submenu in status area menu with slider and toggle button
-      this.sliderItems = {};
-      this.sliders = {};
-      ['shutdown', 'wake'].forEach(prefix => {
-        const [item, slider] = this._createSliderItem(prefix);
-        this.sliderItems[prefix] = item;
-        this.sliders[prefix] = slider;
-        this._onShowSliderChanged(prefix);
-      });
-      this.switcher = new PopupMenu.PopupSwitchMenuItem('', false);
-      // start/stop shutdown timer
-      this.switcher.connect('toggled', () => {
-        if (!this._updatingSwitcherState) {
-          this.emit(
-            'shutdown',
-            this.switcher.state,
-            this.info.internalShutdown.mode
-          );
-        }
-      });
-      this.switcherSettingsButton = new St.Button({
-        reactive: true,
-        can_focus: true,
-        track_hover: true,
-        accessible_name: _('Settings'),
-        style_class: 'icon-button settings-button',
-      });
-      this.switcherSettingsButton.child = new St.Icon({
-        icon_name: 'applications-system-symbolic',
-      });
-      this.switcherSettingsButton.connect('clicked', () =>
+      // submenu in status area menu with switch, sliders and modes
+      this.controls = new TimerControls({ settings });
+      this.controls.connect('shutdown', (__, shutdown, action) =>
+        this.emit('shutdown', shutdown, action)
+      );
+      this.controls.connect('wake', (__, wake) => this.emit('wake', wake));
+      this.controls.connect('open-preferences', () =>
         this.emit('open-preferences')
       );
-      this.switcher.add_child(this.switcherSettingsButton);
+      this.menu.addMenuItem(this.controls);
 
-      this.menu.addMenuItem(this.switcher);
-      // make switcher toggle without popup menu closing
-      this.switcher.activate = __ => {
-        if (this.switcher._switch.mapped) {
-          this.switcher.toggle();
-        }
-      };
-      this.menu.addMenuItem(this.sliderItems['shutdown']);
-
-      this.modeItems = Object.keys(ACTIONS).map(action => {
-        const modeItem = new PopupMenu.PopupMenuItem(actionLabel(action));
-        modeItem.connect('activate', () => {
-          this.emit('shutdown', true, action);
-        });
-        this.menu.addMenuItem(modeItem);
-        return [action, modeItem];
-      });
-
-      this.wakeItems = [
-        new PopupMenu.PopupSeparatorMenuItem(),
-        this.sliderItems['wake'],
-        ...Object.keys(WAKE_ACTIONS).map(action => {
-          const modeItem = new PopupMenu.PopupMenuItem(actionLabel(action));
-          if (action === 'wake') {
-            this.wakeModeItem = modeItem;
-          }
-          modeItem.connect('activate', () =>
-            this.emit('wake', action === 'wake')
-          );
-          return modeItem;
-        }),
-      ];
-      this.wakeItems.forEach(item => {
-        this.menu.addMenuItem(item);
-      });
-      // shutdown timer in the system (power) menu, used instead of this tile
-      this.powerMenu = new PowerMenuTimer({ item: this, settings });
-
-      this._updateWakeModeItem();
-      this._updateSwitchLabel();
+      this._updateSubtitle();
 
       // handlers for changed values in settings
       const settingsHandlerIds = [
@@ -180,88 +104,28 @@ const ShutdownTimerItem = GObject.registerClass(
             'root-mode-value',
             'shutdown-slider-value',
           ],
-          () => this._updateSwitchLabel(),
-        ],
-        [
-          [
-            'wake-max-timer-value',
-            'wake-ref-timer-value',
-            'show-wake-absolute-timer-value',
-            'nonlinear-wake-slider-value',
-            'wake-slider-value',
-          ],
-          () => this._updateWakeModeItem(),
-        ],
-        [['shutdown-slider-value'], () => this._updateSlider('shutdown')],
-        [
-          ['wake-slider-value'],
           () => {
-            this._updateSlider('wake');
-            this.powerMenu.updateWakeSlider();
+            if (!this.info.internalShutdown.scheduled) {
+              this._updateSubtitle();
+            }
           },
         ],
-        [
-          [
-            'show-wake-items-value',
-            'show-shutdown-mode-value',
-            'show-shutdown-slider-value',
-            'show-wake-slider-value',
-            'show-shutdown-indicator-value',
-            'show-settings-value',
-            'show-power-menu-value',
-          ],
-          () => this._sync(),
-        ],
+        [['show-shutdown-indicator-value'], () => this.updateShutdownInfo()],
       ]
         .flatMap(([names, func]) => names.map(n => [n, func]))
         .map(([name, func]) =>
           this._settings.connect(`changed::${name}`, func)
         );
 
-      this.connect('clicked', () => this.switcher.toggle());
-      observeForegroundActive(this, () => this._sync());
+      this.connect('clicked', () => this.controls.switcher.toggle());
       const tickHandlerId = setInterval(() => this.updateShutdownInfo(), 1000);
       this.connect('destroy', () => {
-        unobserveForegroundActive(this);
         clearInterval(tickHandlerId);
-        this.powerMenu.destroy();
+        this.controls.destroy();
         settingsHandlerIds.forEach(handlerId => {
           this._settings.disconnect(handlerId);
         });
       });
-    }
-
-    _sync() {
-      // Update wake mode items
-      this.wakeItems.forEach(item => {
-        item.visible = this._settings.get_boolean('show-wake-items-value');
-      });
-      this._onShowSliderChanged('wake');
-
-      // Update shutdown mode items
-      const activeActions = this._settings
-        .get_string('show-shutdown-mode-value')
-        .split(',')
-        .map(s => mapLegacyAction(s.trim()))
-        .filter(action => action in ACTIONS);
-      logDebug('[menu-item]', activeActions);
-      this.modeItems.forEach(([action, item]) => {
-        const position = activeActions.indexOf(action);
-        if (position > -1) {
-          this.menu.moveMenuItem(item, position + 2);
-        }
-        item.visible = position > -1;
-      });
-
-      this._onShowSliderChanged('shutdown');
-
-      this.switcherSettingsButton.visible =
-        foregroundActive() && this._settings.get_boolean('show-settings-value');
-
-      // Hide this tile only when the timer is shown in the power menu
-      this.visible = !(this.powerMenu.attached && this.powerMenu.enabled);
-
-      this.updateShutdownInfo();
     }
 
     updateShutdownInfo() {
@@ -293,22 +157,11 @@ const ShutdownTimerItem = GObject.registerClass(
             : '',
       });
 
-      // Update selected shutdown mode
-      this.modeItems.forEach(([mode, item]) => {
-        item.setOrnament(
-          mode === schedule.mode
-            ? PopupMenu.Ornament.DOT
-            : PopupMenu.Ornament.NONE
-        );
-      });
+      // Update selected shutdown mode and switcher
+      this.controls.update(this.info);
 
       // Update title with scheduled action
       this.title = actionLabel(schedule.mode);
-
-      // Update toggle state of switcher
-      this._updatingSwitcherState = true;
-      this.switcher.setToggleState(active);
-      this._updatingSwitcherState = false;
 
       // Update long status description in menu
       this.menu.setHeader(
@@ -316,68 +169,7 @@ const ShutdownTimerItem = GObject.registerClass(
         _('Shutdown Timer'),
         [schedule.label, externalWake.label].filter(v => !!v).join('\n')
       );
-      if (this._settings.get_boolean('show-shutdown-absolute-timer-value')) {
-        this._updateSwitchLabel();
-      }
-      if (this._settings.get_boolean('show-wake-absolute-timer-value')) {
-        this._updateWakeModeItem();
-      }
       this._updateSubtitle();
-      this.powerMenu.sync();
-    }
-
-    // update timer value if slider has changed
-    _updateSlider(prefix) {
-      this.sliders[prefix].value =
-        this._settings.get_double(`${prefix}-slider-value`) / 100.0;
-    }
-
-    _createSliderItem(settingsPrefix) {
-      const valueName = `${settingsPrefix}-slider-value`;
-      const sliderValue = this._settings.get_double(valueName) / 100.0;
-      const item = new PopupMenu.PopupBaseMenuItem({ activate: false });
-      const sliderIcon = new St.Icon({
-        icon_name:
-          settingsPrefix === 'wake'
-            ? 'alarm-symbolic'
-            : 'system-shutdown-symbolic',
-        style_class: 'popup-menu-icon',
-      });
-      item.add_child(sliderIcon);
-      const slider = new Slider.Slider(sliderValue);
-      slider.connect('notify::value', () => {
-        const v = slider.value * 100;
-        if (v !== this._settings.get_double(valueName))
-          this._settings.set_double(valueName, v);
-      });
-      item.add_child(slider);
-      return [item, slider];
-    }
-
-    get shutdownTimeStr() {
-      const minutes = Math.abs(
-        getSliderMinutesFromSettings(this._settings, 'shutdown')
-      );
-      return this._settings.get_boolean('show-shutdown-absolute-timer-value')
-        ? absoluteTimeString(minutes, C_('absolute time notation', '%a, %R'))
-        : longDurationString(
-            minutes,
-            h => _n('%s hr', '%s hrs', h),
-            m => _n('%s min', '%s mins', m)
-          );
-    }
-
-    _updateSwitchLabel() {
-      this.switcher.label.text = this._settings.get_boolean('root-mode-value')
-        ? _('%s (protect)').format(this.shutdownTimeStr)
-        : this.shutdownTimeStr;
-
-      if (this._settings.get_string('wake-ref-timer-value') === 'shutdown') {
-        this._updateWakeModeItem();
-      }
-      if (!this.info.internalShutdown.scheduled) {
-        this._updateSubtitle();
-      }
     }
 
     _updateSubtitle() {
@@ -385,35 +177,7 @@ const ShutdownTimerItem = GObject.registerClass(
         ? this._settings.get_boolean('show-shutdown-absolute-timer-value')
           ? this.info.internalShutdown.absoluteTimeString
           : durationString(this.info.internalShutdown.secondsLeft)
-        : this.shutdownTimeStr;
-    }
-
-    _updateWakeModeItem() {
-      const minutes = getSliderMinutesFromSettings(this._settings, 'wake');
-      const abs = this._settings.get_boolean('show-wake-absolute-timer-value');
-      const text = (
-        abs
-          ? C_('WakeButtonText', '%s at %s')
-          : C_('WakeButtonText', '%s after %s')
-      ).format(
-        actionLabel('wake'),
-        abs
-          ? absoluteTimeString(minutes, C_('absolute time notation', '%a, %R'))
-          : longDurationString(
-              minutes,
-              h => _n('%s hour', '%s hours', h),
-              m => _n('%s minute', '%s minutes', m)
-            )
-      );
-      this.wakeModeItem.label.text = text;
-      this.powerMenu?.updateWakeModeItem(text);
-    }
-
-    _onShowSliderChanged(settingsPrefix) {
-      this.sliderItems[settingsPrefix].visible =
-        (settingsPrefix !== 'wake' ||
-          this._settings.get_boolean('show-wake-items-value')) &&
-        this._settings.get_boolean(`show-${settingsPrefix}-slider-value`);
+        : shutdownTimeString(this._settings);
     }
   }
 );
@@ -453,6 +217,9 @@ export const ShutdownTimerIndicator = GObject.registerClass(
       this._settings = settings;
       this._textbox = new Textbox({ settings });
       const item = new ShutdownTimerItem({ path, settings });
+      // Shutdown timer in the power menu, used instead of the tile if enabled
+      const powerMenuItem = new PowerMenuItem({ settings });
+      powerMenuItem.update(item.info);
       const infoFetcher = new InfoFetcher();
       const proxyCancel = new Gio.Cancellable();
       this._sdtProxy = null;
@@ -465,8 +232,18 @@ export const ShutdownTimerIndicator = GObject.registerClass(
       infoFetcher.connect('changed', () => this._syncShutdownInfo());
       this._infoFetcher = infoFetcher;
       this._shutdownTimerItem = item;
+      this._powerMenuItem = powerMenuItem;
 
-      item.connect('open-preferences', () => this.emit('open-preferences'));
+      [item, powerMenuItem].forEach(i =>
+        i.connect('open-preferences', () => this.emit('open-preferences'))
+      );
+      this._cancelPowerMenu = addToPowerMenu(powerMenuItem, () =>
+        this._syncPowerMenu()
+      );
+      const powerMenuHandlerId = settings.connect(
+        'changed::show-power-menu-value',
+        () => this._syncPowerMenu()
+      );
 
       const icon = new St.Icon({ style_class: 'system-status-icon' });
       const updateIcon = () => {
@@ -499,6 +276,10 @@ export const ShutdownTimerIndicator = GObject.registerClass(
       this.quickSettingsItems.push(item);
       this.connect('destroy', () => {
         proxyCancel.cancel();
+        this._cancelPowerMenu();
+        settings.disconnect(powerMenuHandlerId);
+        this._powerMenuItem.destroy();
+        this._powerMenuItem = null;
         infoFetcher.destroy();
         this._infoFetcher = null;
         this._textbox.destroy();
@@ -527,21 +308,23 @@ export const ShutdownTimerIndicator = GObject.registerClass(
         cancellable
       );
       if (cancellable?.is_cancelled()) return;
-      item.connect('shutdown', (__, shutdown, action) => {
-        logDebug(
-          '[menu-item] [shutdown-signal] shutdown: ',
-          shutdown,
-          'action:',
-          action
-        );
-        proxy
-          .ScheduleShutdownAsync(shutdown, action)
-          .catch(err => console.error('[shutdown]', err));
-      });
-      item.connect('wake', (__, wake) => {
-        proxy
-          .ScheduleWakeAsync(wake)
-          .catch(err => console.error('[wake]', err));
+      [item, this._powerMenuItem].forEach(i => {
+        i.connect('shutdown', (__, shutdown, action) => {
+          logDebug(
+            '[menu-item] [shutdown-signal] shutdown: ',
+            shutdown,
+            'action:',
+            action
+          );
+          proxy
+            .ScheduleShutdownAsync(shutdown, action)
+            .catch(err => console.error('[shutdown]', err));
+        });
+        i.connect('wake', (__, wake) => {
+          proxy
+            .ScheduleWakeAsync(wake)
+            .catch(err => console.error('[wake]', err));
+        });
       });
 
       const signalIds = [
@@ -586,6 +369,16 @@ export const ShutdownTimerIndicator = GObject.registerClass(
         state: this._state,
       };
       item.updateShutdownInfo();
+      this._powerMenuItem.update(item.info);
+    }
+
+    // Hide the tile while the timer is shown in the power menu
+    _syncPowerMenu() {
+      const item = this._shutdownTimerItem;
+      const powerMenuItem = this._powerMenuItem;
+      if (item) {
+        item.visible = !(powerMenuItem.attached && powerMenuItem.enabled);
+      }
     }
   }
 );
