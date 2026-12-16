@@ -25,6 +25,7 @@ const templateComponents = {
     'shutdown-ref-timer': 'buffer',
     'shutdown-slider': 'adjustment',
     'nonlinear-shutdown-slider': 'adjustment',
+    'shutdown-activate-on-slider': 'switch',
   },
   wake: {
     'auto-wake': 'switch',
@@ -39,6 +40,7 @@ const templateComponents = {
     'power-menu-position': 'combo',
     'show-shutdown-mode': 'buffer',
     'show-shutdown-slider': 'switch',
+    'show-shutdown-time-in-header': 'switch',
     'show-shutdown-indicator': 'switch',
     'show-shutdown-absolute-timer': 'switch',
     'show-textboxes': 'switch',
@@ -211,6 +213,14 @@ export default class ShutdownTimerPreferences extends ExtensionPreferences {
 
         if (compId === 'power_menu_position_combo')
           this.switchDependsOnSetting(comp, settings, 'show-power-menu-value');
+
+        if (compId === 'show_shutdown_time_in_header_switch') {
+          this.switchDependsOnSetting(
+            comp,
+            settings,
+            'shutdown-activate-on-slider-value'
+          );
+        }
       }
     }
   }

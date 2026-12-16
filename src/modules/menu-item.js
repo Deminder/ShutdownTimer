@@ -89,6 +89,7 @@ const ShutdownTimerItem = GObject.registerClass(
       this.controls.connect('open-preferences', () =>
         this.emit('open-preferences')
       );
+      this.controls.connect('header-changed', () => this._updateHeader());
       this.menu.addMenuItem(this.controls);
 
       this._updateSubtitle();
@@ -131,7 +132,6 @@ const ShutdownTimerItem = GObject.registerClass(
     updateShutdownInfo() {
       const schedule = this.info.internalShutdown;
       const externalSchedule = this.info.externalShutdown;
-      const externalWake = this.info.externalWake;
       const urgendSchedule = externalSchedule.isMoreUrgendThan(schedule)
         ? externalSchedule
         : schedule;
@@ -164,12 +164,16 @@ const ShutdownTimerItem = GObject.registerClass(
       this.title = actionLabel(schedule.mode);
 
       // Update long status description in menu
+      this._updateHeader();
+      this._updateSubtitle();
+    }
+
+    _updateHeader() {
       this.menu.setHeader(
         this.shutdownTimerIcon,
         _('Shutdown Timer'),
-        [schedule.label, externalWake.label].filter(v => !!v).join('\n')
+        this.controls.headerSubtitle(this.info)
       );
-      this._updateSubtitle();
     }
 
     _updateSubtitle() {

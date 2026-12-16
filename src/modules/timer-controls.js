@@ -15,6 +15,7 @@ import {
 } from './session-mode-aware.js';
 import {
   getShutdownScheduleFromSettings,
+  getSliderMinutesFromSettings,
   shutdownTimeString,
   wakeTimeString,
 } from './schedule-info.js';
@@ -25,6 +26,9 @@ import {
   ACTIONS,
   mapLegacyAction,
 } from '../dbus-service/action.js';
+
+// Wait for the last scroll or key change before starting the timer
+const APPLY_DELAY_MS = 700;
 
 /**
  * Create a menu item with a slider for the `shutdown` or `wake` time.
@@ -59,21 +63,21 @@ export function createSliderItem(settings, settingsPrefix) {
  * and the wake slider and modes.
  *
  * Used in the quick settings menu and in the power menu.
- * With `showStatus` (the power menu has no header), the switch label shows
- * the scheduled shutdown while the timer runs.
+ * The owner shows `headerSubtitle()` in the menu header.
  *
- * Signals: `shutdown` (shutdown, action), `wake` (wake), `open-preferences`
+ * Signals: `shutdown` (shutdown, action), `wake` (wake), `open-preferences`,
+ * `header-changed`
  */
 export class TimerControls extends PopupMenu.PopupMenuSection {
-  constructor({ settings, showStatus = false }) {
+  constructor({ settings }) {
     super();
     this._settings = settings;
-    this._showStatus = showStatus;
     this._sliderDragging = false;
-    this._sliderChangedAt = 0;
+    this._applyTimeoutId = 0;
     this._settingSlider = false;
     this._mode = getShutdownScheduleFromSettings(settings).mode;
     this._updatingSwitcherState = false;
+    this.timeText = '';
 
     this.sliderItems = {};
     this.sliders = {};
@@ -82,22 +86,25 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
       this.sliderItems[prefix] = item;
       this.sliders[prefix] = slider;
     });
-    if (showStatus) {
-      // While the shutdown slider moves, show the time it is set to
-      const slider = this.sliders['shutdown'];
-      slider.connect('drag-begin', () => {
-        this._sliderDragging = true;
-      });
-      slider.connect('drag-end', () => {
-        this._sliderDragging = false;
-        this._sliderChangedAt = Date.now();
-      });
-      slider.connect('notify::value', () => {
-        if (this._settingSlider) return;
-        this._sliderChangedAt = Date.now();
-        this._updateSwitchLabel();
-      });
-    }
+
+    // start/stop the timer when the shutdown slider is changed (optional)
+    const slider = this.sliders['shutdown'];
+    slider.connect('drag-begin', () => {
+      this._sliderDragging = true;
+      this._clearApplyTimeout();
+    });
+    slider.connect('drag-end', () => {
+      this._sliderDragging = false;
+      this._applySlider();
+    });
+    slider.connect('notify::value', () => {
+      if (this._settingSlider || this._sliderDragging) return;
+      this._clearApplyTimeout();
+      this._applyTimeoutId = setTimeout(() => {
+        this._applyTimeoutId = 0;
+        this._applySlider();
+      }, APPLY_DELAY_MS);
+    });
 
     // start/stop shutdown timer
     this.switcher = new PopupMenu.PopupSwitchMenuItem('', false);
@@ -158,7 +165,7 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
     });
 
     this._updateWakeModeItem();
-    this._updateSwitchLabel();
+    this._updateTimeText();
 
     // handlers for changed values in settings
     this._settingsHandlerIds = [
@@ -170,10 +177,8 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
           'show-shutdown-absolute-timer-value',
           'root-mode-value',
           'shutdown-slider-value',
-          'shutdown-mode-value',
-          'shutdown-timestamp-value',
         ],
-        () => this._updateSwitchLabel(),
+        () => this._updateTimeText(),
       ],
       [
         [
@@ -194,6 +199,8 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
           'show-shutdown-slider-value',
           'show-wake-slider-value',
           'show-settings-value',
+          'shutdown-activate-on-slider-value',
+          'show-shutdown-time-in-header-value',
         ],
         () => this.sync(),
       ],
@@ -238,8 +245,41 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
 
     this._onShowSliderChanged('shutdown');
 
+    // The slider replaces the switch line if the time is in the header
+    this.switcher.visible = !(
+      this.timeInHeader && this.sliderItems['shutdown'].visible
+    );
+
     this.switcherSettingsButton.visible =
       foregroundActive() && this._settings.get_boolean('show-settings-value');
+    this.emit('header-changed');
+  }
+
+  /**
+   * Whether the shutdown time of the slider is shown in the menu header.
+   * Only with "Activate timer action on slider change", because the switch
+   * is hidden then.
+   *
+   * @returns {boolean}
+   */
+  get timeInHeader() {
+    return (
+      this._settings.get_boolean('show-shutdown-time-in-header-value') &&
+      this._settings.get_boolean('shutdown-activate-on-slider-value')
+    );
+  }
+
+  /**
+   * The subtitle of the menu header: the scheduled shutdown and wake,
+   * and the shutdown time of the slider in the last line (optional).
+   *
+   * @param {object} info the schedule info of `ShutdownTimerIndicator`
+   * @returns {string}
+   */
+  headerSubtitle(info) {
+    const lines = [info.internalShutdown.label, info.externalWake.label];
+    if (this.timeInHeader) lines.push(this.timeText);
+    return lines.filter(v => !!v).join('\n');
   }
 
   /**
@@ -267,11 +307,8 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
     );
     this._updatingSwitcherState = false;
 
-    if (
-      this._showStatus ||
-      this._settings.get_boolean('show-shutdown-absolute-timer-value')
-    ) {
-      this._updateSwitchLabel();
+    if (this._settings.get_boolean('show-shutdown-absolute-timer-value')) {
+      this._updateTimeText();
     }
     if (this._settings.get_boolean('show-wake-absolute-timer-value')) {
       this._updateWakeModeItem();
@@ -286,21 +323,33 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
     this._settingSlider = false;
   }
 
-  get _sliderChanging() {
-    return this._sliderDragging || Date.now() - this._sliderChangedAt < 2000;
+  // Start the timer, or stop it if the slider is at 0
+  _applySlider() {
+    this._clearApplyTimeout();
+    if (!this._settings.get_boolean('shutdown-activate-on-slider-value'))
+      return;
+    // Less than one minute counts as 0: never start an instant shutdown
+    const on =
+      this.sliders['shutdown'].value > 0 &&
+      getSliderMinutesFromSettings(this._settings, 'shutdown') >= 1;
+    if (on) this.emit('shutdown', true, this._mode);
+    else if (this.switcher.state) this.emit('shutdown', false, this._mode);
   }
 
-  _updateSwitchLabel() {
-    const schedule = getShutdownScheduleFromSettings(this._settings);
-    if (this._showStatus && schedule.scheduled && !this._sliderChanging) {
-      // For example "46 mins until shutdown"
-      this.switcher.label.text = schedule.label;
-    } else {
-      const text = shutdownTimeString(this._settings);
-      this.switcher.label.text = this._settings.get_boolean('root-mode-value')
-        ? _('%s (protect)').format(text)
-        : text;
+  _clearApplyTimeout() {
+    if (this._applyTimeoutId) {
+      clearTimeout(this._applyTimeoutId);
+      this._applyTimeoutId = 0;
     }
+  }
+
+  _updateTimeText() {
+    const text = shutdownTimeString(this._settings);
+    this.timeText = this._settings.get_boolean('root-mode-value')
+      ? _('%s (protect)').format(text)
+      : text;
+    this.switcher.label.text = this.timeText;
+    this.emit('header-changed');
 
     if (this._settings.get_string('wake-ref-timer-value') === 'shutdown') {
       this._updateWakeModeItem();
@@ -319,6 +368,7 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
   }
 
   _disconnect() {
+    this._clearApplyTimeout();
     if (!this._settingsHandlerIds) return;
     unobserveForegroundActive(this);
     this._settingsHandlerIds.forEach(handlerId => {

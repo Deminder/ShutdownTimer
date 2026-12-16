@@ -10,9 +10,8 @@ import { TimerControls, destroySection } from './timer-controls.js';
  * Shutdown timer controls in the system (power) menu,
  * used instead of the quick settings tile.
  *
- * Shows the same controls as the quick settings menu. The power menu has no
- * header, so the switch label shows the scheduled shutdown while the timer
- * runs, and a line above it shows the scheduled wake.
+ * Shows the same controls as the quick settings menu. The scheduled shutdown
+ * and wake are shown in the subtitle of the power menu header.
  *
  * Signals: `shutdown` (shutdown, action), `wake` (wake), `open-preferences`
  */
@@ -26,12 +25,10 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
     this._separator = null;
     this._menuHandlerId = 0;
     this._settingsHandlerIds = [];
+    this._headerSubtitle = null;
+    this._savedSubtitle = null;
 
-    this._statusItem = new PopupMenu.PopupMenuItem('', { activate: false });
-    this._statusItem.visible = false;
-    this.addMenuItem(this._statusItem);
-
-    this.controls = new TimerControls({ settings, showStatus: true });
+    this.controls = new TimerControls({ settings });
     this.controls.connect('shutdown', (__, shutdown, action) =>
       this.emit('shutdown', shutdown, action)
     );
@@ -40,6 +37,7 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
       Main.panel.closeQuickSettings();
       this.emit('open-preferences');
     });
+    this.controls.connect('header-changed', () => this._updateHeader());
     this.addMenuItem(this.controls);
 
     this._tickHandlerId = setInterval(() => {
@@ -67,6 +65,12 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
     this._menu = menu;
     menu.addMenuItem(this);
     this.attached = true;
+    // The subtitle of the "Power Off" header, see `QuickToggleMenu.setHeader`
+    this._headerSubtitle = menu._headerSubtitle ?? null;
+    if (this._headerSubtitle) {
+      const { text, visible } = this._headerSubtitle;
+      this._savedSubtitle = { text, visible };
+    }
     this._settingsHandlerIds = [
       'show-power-menu-value',
       'power-menu-position-value',
@@ -74,6 +78,8 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
       'show-shutdown-mode-value',
       'show-shutdown-slider-value',
       'show-wake-slider-value',
+      'shutdown-activate-on-slider-value',
+      'show-shutdown-time-in-header-value',
     ].map(key =>
       this._settings.connect(`changed::${key}`, () => this._place())
     );
@@ -92,18 +98,24 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
   update(info) {
     this._info = info;
     this.controls.update(info);
-    this._updateStatus();
+    this._updateHeader();
   }
 
-  _updateStatus() {
-    if (!this._info || !this.enabled) return;
-    const text = this._info.externalWake.label;
-    this._statusItem.label.text = text;
-    if (this._statusItem.visible !== !!text) {
-      this._statusItem.visible = !!text;
-      // One more or one less line may change the need for a separator
-      if (this.attached) this._place();
+  // Show the timer state in the header subtitle, as in the quick settings
+  _updateHeader() {
+    const label = this._headerSubtitle;
+    if (!label || !this._info || this._actorDestroyed) return;
+    if (this.enabled) {
+      const text = this.controls.headerSubtitle(this._info);
+      label.set({ text, visible: !!text });
+    } else {
+      this._restoreHeader();
     }
+  }
+
+  _restoreHeader() {
+    if (this._headerSubtitle && this._savedSubtitle)
+      this._headerSubtitle.set(this._savedSubtitle);
   }
 
   // A separator line is needed for more than one line, or below "Log Out"
@@ -111,7 +123,7 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
     if (!this.enabled) return false;
     if (this._settings.get_string('power-menu-position-value') === 'bottom')
       return true;
-    const lines = [this._statusItem, ...this.controls._getMenuItems()].filter(
+    const lines = this.controls._getMenuItems().filter(
       i => i.visible && !(i instanceof PopupMenu.PopupSeparatorMenuItem)
     );
     return lines.length > 1;
@@ -120,7 +132,7 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
   // Move the timer and its separator line to the chosen position
   _place() {
     this.actor.visible = this.enabled;
-    this._updateStatus();
+    this._updateHeader();
 
     const needsSeparator = this._needsSeparator;
     if (needsSeparator && !this._separator) {
@@ -185,6 +197,7 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
     if (this._destroyed) return;
     this._destroyed = true;
     this._disconnect();
+    if (!this._actorDestroyed) this._restoreHeader();
     this._separator?.destroy();
     this.controls.destroy();
     destroySection(this, () => super.destroy());

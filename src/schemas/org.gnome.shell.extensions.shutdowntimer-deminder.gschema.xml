@@ -74,6 +74,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
       <description>Set shutdown slider position as percent of the maximum time. Must be in range 0 and 100.</description>
     </key>
 
+    <key type="b" name="shutdown-activate-on-slider-value">
+      <default>false</default>
+      <summary>Activate timer action on slider change</summary>
+      <description>Moving the shutdown slider starts the timer. Moving it to 0 stops the timer.</description>
+    </key>
+
     <key type="d" name="nonlinear-shutdown-slider-value">
       <default>0</default>
       <summary>Ramp-up of non-linear shutdown slider value</summary>
@@ -107,6 +113,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
       <default>true</default>
       <summary>Show shutdown slider</summary>
       <description>Show/hide shutdown  slider in widget.</description>
+    </key>
+
+    <key type="b" name="show-shutdown-time-in-header-value">
+      <default>false</default>
+      <summary>Show shutdown time in menu header</summary>
+      <description>Show the shutdown time of the slider in the menu header instead of the switch line. Needs "Activate timer action on slider change".</description>
     </key>
 
     <key type="b" name="show-wake-slider-value">

@@ -231,6 +231,19 @@ DONE test</property>
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Activate timer action on slider change</property>
+            <property name="subtitle" translatable="yes">Moving the slider starts the timer. Moving it to 0 stops it.</property>
+            <property name="activatable-widget">shutdown_activate_on_slider_switch</property>
+            <child>
+              <object class="GtkSwitch" id="shutdown_activate_on_slider_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
   </object>
@@ -423,6 +436,19 @@ DONE test</property>
             <property name="activatable-widget">show_shutdown_slider_switch</property>
             <child>
               <object class="GtkSwitch" id="show_shutdown_slider_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Show shutdown time in menu header</property>
+            <property name="subtitle" translatable="yes">Shows the slider time in the menu header instead of the switch line. Needs “Activate timer action on slider change”.</property>
+            <property name="activatable-widget">show_shutdown_time_in_header_switch</property>
+            <child>
+              <object class="GtkSwitch" id="show_shutdown_time_in_header_switch">
                 <property name="valign">center</property>
               </object>
             </child>
