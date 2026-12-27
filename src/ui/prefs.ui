@@ -234,8 +234,8 @@ DONE test</property>
         <child>
           <object class="AdwActionRow">
             <property name="focusable">1</property>
-            <property name="title" translatable="yes">Activate timer action on slider change</property>
-            <property name="subtitle" translatable="yes">Moving the slider starts the timer. Moving it to 0 stops it.</property>
+            <property name="title" translatable="yes">Activate shutdown timer on slider change</property>
+	    <property name="subtitle" translatable="yes">Start the timer by moving the slider to a value greater than 0, or stop it by moving it to 0</property>
             <property name="activatable-widget">shutdown_activate_on_slider_switch</property>
             <child>
               <object class="GtkSwitch" id="shutdown_activate_on_slider_switch">
@@ -370,10 +370,11 @@ DONE test</property>
         <child>
           <object class="AdwActionRow">
             <property name="focusable">1</property>
-            <property name="title" translatable="yes">Show settings button</property>
-            <property name="activatable-widget">show_settings_switch</property>
+            <property name="title" translatable="yes">Show shutdown indicator</property>
+            <property name="subtitle" translatable="yes">Shows the remaining time until shutdown action</property>
+            <property name="activatable-widget">show_shutdown_indicator_switch</property>
             <child>
-              <object class="GtkSwitch" id="show_settings_switch">
+              <object class="GtkSwitch" id="show_shutdown_indicator_switch">
                 <property name="valign">center</property>
               </object>
             </child>
@@ -396,7 +397,7 @@ DONE test</property>
           <object class="AdwActionRow">
             <property name="focusable">1</property>
             <property name="title" translatable="yes">Show timer in power menu</property>
-            <property name="subtitle" translatable="yes">Shows the timer in the power menu instead of a quick settings tile.</property>
+            <property name="subtitle" translatable="yes">Show the timer in the power menu instead of a quick settings tile</property>
             <property name="activatable-widget">show_power_menu_switch</property>
             <child>
               <object class="GtkSwitch" id="show_power_menu_switch">
@@ -417,14 +418,48 @@ DONE test</property>
         <property name="title" translatable="yes">Shutdown</property>
         <child>
           <object class="AdwActionRow">
-            <property name="title" translatable="yes">Show shutdown items</property>
-            <property name="subtitle" translatable="yes">Comma-separated shutdown modes which are shown in the popup menu (p: poweroff, s: suspend, r: reboot)</property>
-            <property name="activatable-widget">show_shutdown_mode_entry</property>
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Show shutdown time selection</property>
+            <property name="activatable-widget">show_shutdown_time_selection_switch</property>
             <child>
-              <object class="GtkEntry" id="show_shutdown_mode_entry">
+              <object class="GtkSwitch" id="show_shutdown_time_selection_switch">
                 <property name="valign">center</property>
-                <property name="buffer">show_shutdown_mode_buffer</property>
-                <property name="placeholder-text">p,r,s</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Absolute shutdown time selection</property>
+            <property name="activatable-widget">show_shutdown_absolute_timer_switch</property>
+            <child>
+              <object class="GtkSwitch" id="show_shutdown_absolute_timer_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Show shutdown toggle</property>
+            <property name="activatable-widget">show_shutdown_toggle_switch</property>
+            <child>
+              <object class="GtkSwitch" id="show_shutdown_toggle_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow">
+            <property name="focusable">1</property>
+            <property name="title" translatable="yes">Show settings button</property>
+            <property name="activatable-widget">show_settings_switch</property>
+            <child>
+              <object class="GtkSwitch" id="show_settings_switch">
+                <property name="valign">center</property>
               </object>
             </child>
           </object>
@@ -444,11 +479,11 @@ DONE test</property>
         <child>
           <object class="AdwActionRow">
             <property name="focusable">1</property>
-            <property name="title" translatable="yes">Show shutdown time in menu header</property>
-            <property name="subtitle" translatable="yes">Shows the slider time in the menu header instead of the switch line. Needs “Activate timer action on slider change”.</property>
-            <property name="activatable-widget">show_shutdown_time_in_header_switch</property>
+            <property name="title" translatable="yes">Move shutdown toggle next to slider</property>
+            <property name="subtitle" translatable="yes">Move the shutdown toggle and settings button next to the slider and the time selection text to the menu subtitle</property>
+            <property name="activatable-widget">move_shutdown_toggle_next_to_slider_switch</property>
             <child>
-              <object class="GtkSwitch" id="show_shutdown_time_in_header_switch">
+              <object class="GtkSwitch" id="move_shutdown_toggle_next_to_slider_switch">
                 <property name="valign">center</property>
               </object>
             </child>
@@ -456,25 +491,14 @@ DONE test</property>
         </child>
         <child>
           <object class="AdwActionRow">
-            <property name="focusable">1</property>
-            <property name="title" translatable="yes">Show shutdown indicator</property>
-            <property name="subtitle" translatable="yes">Shows the remaining time until shutdown action</property>
-            <property name="activatable-widget">show_shutdown_indicator_switch</property>
+            <property name="title" translatable="yes">Show shutdown items</property>
+            <property name="subtitle" translatable="yes">Comma-separated shutdown modes which are shown in the popup menu (p: poweroff, s: suspend, r: reboot)</property>
+            <property name="activatable-widget">show_shutdown_mode_entry</property>
             <child>
-              <object class="GtkSwitch" id="show_shutdown_indicator_switch">
+              <object class="GtkEntry" id="show_shutdown_mode_entry">
                 <property name="valign">center</property>
-              </object>
-            </child>
-          </object>
-        </child>
-        <child>
-          <object class="AdwActionRow">
-            <property name="focusable">1</property>
-            <property name="title" translatable="yes">Absolute shutdown time selection</property>
-            <property name="activatable-widget">show_shutdown_absolute_timer_switch</property>
-            <child>
-              <object class="GtkSwitch" id="show_shutdown_absolute_timer_switch">
-                <property name="valign">center</property>
+                <property name="buffer">show_shutdown_mode_buffer</property>
+                <property name="placeholder-text">p,r,s</property>
               </object>
             </child>
           </object>

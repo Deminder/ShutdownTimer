@@ -77,7 +77,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <key type="b" name="shutdown-activate-on-slider-value">
       <default>false</default>
       <summary>Activate timer action on slider change</summary>
-      <description>Moving the shutdown slider starts the timer. Moving it to 0 stops the timer.</description>
+      <description>Start the timer by moving the slider to a value greater than 0, or stop it by moving it to 0.</description>
     </key>
 
     <key type="d" name="nonlinear-shutdown-slider-value">
@@ -95,7 +95,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <key type="b" name="show-power-menu-value">
       <default>false</default>
       <summary>Show timer in power menu</summary>
-      <description>Show the shutdown timer in the power menu instead of a quick settings tile.</description>
+      <description>Show/hide the shutdown timer in the power menu instead of a quick settings tile.</description>
     </key>
 
     <key type="s" name="power-menu-position-value">
@@ -115,10 +115,22 @@ SPDX-License-Identifier: GPL-3.0-or-later
       <description>Show/hide shutdown  slider in widget.</description>
     </key>
 
-    <key type="b" name="show-shutdown-time-in-header-value">
+    <key type="b" name="show-shutdown-time-selection-value">
+      <default>true</default>
+      <summary>Show shutdown time selection</summary>
+      <description>Show/hide the shutdown time selection of the slider.</description>
+    </key>
+
+    <key type="b" name="show-shutdown-toggle-value">
+      <default>true</default>
+      <summary>Show shutdown toggle</summary>
+      <description>Show/hide the shutdown toggle everywhere, on its own switch line or next to the slider.</description>
+    </key>
+
+    <key type="b" name="move-shutdown-toggle-next-to-slider-value">
       <default>false</default>
-      <summary>Show shutdown time in menu header</summary>
-      <description>Show the shutdown time of the slider in the menu header instead of the switch line. Needs "Activate timer action on slider change".</description>
+      <summary>Move shutdown togggle next to slider</summary>
+      <description>Move the shutdown toggle and settings button next to the slider and the time selection text to the menu subtitle. Needs "Show shutdown slider".</description>
     </key>
 
     <key type="b" name="show-wake-slider-value">

@@ -50,8 +50,7 @@ export function createSliderItem(settings, settingsPrefix) {
   const slider = new Slider.Slider(sliderValue);
   slider.connect('notify::value', () => {
     const v = slider.value * 100;
-    if (v !== settings.get_double(valueName))
-      settings.set_double(valueName, v);
+    if (v !== settings.get_double(valueName)) settings.set_double(valueName, v);
   });
   item.add_child(slider);
   return [item, slider];
@@ -77,6 +76,7 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
     this._settingSlider = false;
     this._mode = getShutdownScheduleFromSettings(settings).mode;
     this._updatingSwitcherState = false;
+    this._controlsNextToSlider = false;
     this.timeText = '';
 
     this.sliderItems = {};
@@ -200,7 +200,9 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
           'show-wake-slider-value',
           'show-settings-value',
           'shutdown-activate-on-slider-value',
-          'show-shutdown-time-in-header-value',
+          'show-shutdown-time-selection-value',
+          'show-shutdown-toggle-value',
+          'move-shutdown-toggle-next-to-slider-value',
         ],
         () => this.sync(),
       ],
@@ -245,27 +247,67 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
 
     this._onShowSliderChanged('shutdown');
 
-    // The slider replaces the switch line if the time is in the header
-    this.switcher.visible = !(
-      this.timeInHeader && this.sliderItems['shutdown'].visible
+    // Place the toggle and settings button next to the slider
+    const showTimeSelection = this._settings.get_boolean(
+      'show-shutdown-time-selection-value'
     );
-
-    this.switcherSettingsButton.visible =
+    const showToggle = this._settings.get_boolean('show-shutdown-toggle-value');
+    const showSettings =
       foregroundActive() && this._settings.get_boolean('show-settings-value');
+    const controlsNextToSlider = this._settings.get_boolean(
+      'move-shutdown-toggle-next-to-slider-value'
+    );
+    const nextToSlider =
+      controlsNextToSlider && this.sliderItems['shutdown'].visible;
+    if (nextToSlider !== this._controlsNextToSlider) {
+      this._placeControls(nextToSlider);
+      this._controlsNextToSlider = nextToSlider;
+    }
+
+    this.switcher.label.visible = showTimeSelection;
+    this.switcher._switch.visible = showToggle;
+    this.switcher.visible =
+      !nextToSlider && (showToggle || showTimeSelection || showSettings);
+    this.switcherSettingsButton.visible = showSettings;
     this.emit('header-changed');
   }
 
   /**
+   * Move the shutdown toggle and settings button between the switch line
+   * and the slider row.
+   *
+   * @param {boolean} nextToSlider true to place them next to the slider
+   */
+  _placeControls(nextToSlider) {
+    const switcher = this.switcher;
+    const toggle = switcher._switch;
+    const settingsButton = this.switcherSettingsButton;
+    const sliderRow = this.sliderItems['shutdown'];
+    if (nextToSlider) {
+      switcher.remove_child(settingsButton);
+      switcher._statusBin.child = null;
+      sliderRow.add_child(toggle);
+      sliderRow.add_child(settingsButton);
+    } else {
+      sliderRow.remove_child(toggle);
+      sliderRow.remove_child(settingsButton);
+      switcher._statusBin.child = toggle;
+      switcher.add_child(settingsButton);
+    }
+  }
+
+  /**
    * Whether the shutdown time of the slider is shown in the menu header.
-   * Only with "Activate timer action on slider change", because the switch
-   * is hidden then.
+   * This happens when the shutdown controls are shown next to the slider,
+   * which needs the slider to be visible.
    *
    * @returns {boolean}
    */
   get timeInHeader() {
     return (
-      this._settings.get_boolean('show-shutdown-time-in-header-value') &&
-      this._settings.get_boolean('shutdown-activate-on-slider-value')
+      this._settings.get_boolean('move-shutdown-toggle-next-to-slider-value') &&
+      this._settings.get_boolean('show-shutdown-time-selection-value') &&
+      this._settings.get_boolean('show-shutdown-slider-value')
     );
   }
 
