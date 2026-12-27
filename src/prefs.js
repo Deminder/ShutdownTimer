@@ -40,7 +40,9 @@ const templateComponents = {
     'power-menu-position': 'combo',
     'show-shutdown-mode': 'buffer',
     'show-shutdown-slider': 'switch',
-    'show-shutdown-time-in-header': 'switch',
+    'show-shutdown-time-selection': 'switch',
+    'show-shutdown-toggle': 'switch',
+    'move-shutdown-toggle-next-to-slider': 'switch',
     'show-shutdown-indicator': 'switch',
     'show-shutdown-absolute-timer': 'switch',
     'show-textboxes': 'switch',
@@ -136,7 +138,7 @@ export default class ShutdownTimerPreferences extends ExtensionPreferences {
     comp.connect('notify::selected', () => {
       const actionId = actionIds[comp.selected];
       const action = Object.entries(ACTIONS).find(
-        ([_, id]) => id === actionId
+        ([__, id]) => id === actionId
       )[0];
       if (action) settings.set_string('shutdown-mode-value', action);
     });
@@ -214,11 +216,11 @@ export default class ShutdownTimerPreferences extends ExtensionPreferences {
         if (compId === 'power_menu_position_combo')
           this.switchDependsOnSetting(comp, settings, 'show-power-menu-value');
 
-        if (compId === 'show_shutdown_time_in_header_switch') {
+        if (compId === 'move_shutdown_toggle_next_to_slider_switch') {
           this.switchDependsOnSetting(
             comp,
             settings,
-            'shutdown-activate-on-slider-value'
+            'show-shutdown-slider-value'
           );
         }
       }

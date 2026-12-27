@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer GNOME Shell Extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-18 21:07+0200\n"
+"POT-Creation-Date: 2026-12-27 22:54+0100\n"
 "PO-Revision-Date: 2024-10-04 02:36+0100\n"
 "Last-Translator: Alper Okur\n"
 "Language-Team: TURKISH Alper Okur <alper.okur@ceng.ktu.edu.tr>\n"
@@ -43,7 +43,7 @@ msgstr "Kapat"
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
-#: src/dbus-service/action.js:195 src/ui/prefs.ui:239 src/ui/prefs.ui:442
+#: src/dbus-service/action.js:195 src/ui/prefs.ui:252 src/ui/prefs.ui:510
 msgid "Wake"
 msgstr "Uyandır"
 
@@ -109,15 +109,15 @@ msgctxt "StartSchedulePopup"
 msgid "%s in %s"
 msgstr "%s içinde %s"
 
-#: src/dbus-service/timer.js:109 src/modules/menu-item.js:388
-#: src/modules/schedule-info.js:123
+#: src/dbus-service/timer.js:109 src/modules/schedule-info.js:127
+#: src/modules/schedule-info.js:188
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s saat"
 msgstr[1] "%s saat"
 
-#: src/dbus-service/timer.js:110 src/modules/menu-item.js:389
+#: src/dbus-service/timer.js:110 src/modules/schedule-info.js:189
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -176,73 +176,86 @@ msgstr "kur"
 msgid "uninstall"
 msgstr "kaldır"
 
-#: src/modules/menu-item.js:84 src/modules/menu-item.js:301
+#: src/modules/menu-item.js:73 src/modules/menu-item.js:174
 msgid "Shutdown Timer"
 msgstr "Kapatma Zamanlayıcısı"
 
-#: src/modules/menu-item.js:119
-msgid "Settings"
-msgstr "Ayarlar"
-
-#: src/modules/menu-item.js:271
+#: src/modules/menu-item.js:150
 msgid "now"
 msgstr "şimdi"
 
-#: src/modules/menu-item.js:346 src/modules/menu-item.js:385
-msgctxt "absolute time notation"
-msgid "%a, %R"
-msgstr "%a, %R"
+#: src/modules/schedule-info.js:48
+msgid "{durationString} until {untiltext}"
+msgstr "{durationString} süresince {untiltext}"
 
-#: src/modules/menu-item.js:349
+#: src/modules/schedule-info.js:52
+msgid "{label} (sys)"
+msgstr "{label} (sys)"
+
+#: src/modules/schedule-info.js:61
+msgctxt "absolute schedule notation"
+msgid "%a, %T"
+msgstr "%a, %T"
+
+#: src/modules/schedule-info.js:129
 #, javascript-format
-msgid "%s hr"
-msgid_plural "%s hrs"
-msgstr[0] "%s sa"
-msgstr[1] "%s sa"
+msgid "%s sec"
+msgid_plural "%s secs"
+msgstr[0] "%s sn"
+msgstr[1] "%s sn"
 
-#: src/modules/menu-item.js:350 src/modules/schedule-info.js:129
+#: src/modules/schedule-info.js:133 src/modules/schedule-info.js:168
 #, javascript-format
 msgid "%s min"
 msgid_plural "%s mins"
 msgstr[0] "%s dk"
 msgstr[1] "%s dk"
 
-#: src/modules/menu-item.js:356
-#, javascript-format
-msgid "%s (protect)"
-msgstr "%s (koruma)"
+#: src/modules/schedule-info.js:164 src/modules/schedule-info.js:185
+msgctxt "absolute time notation"
+msgid "%a, %R"
+msgstr "%a, %R"
 
-#: src/modules/menu-item.js:380
+#: src/modules/schedule-info.js:167
+#, javascript-format
+msgid "%s hr"
+msgid_plural "%s hrs"
+msgstr[0] "%s sa"
+msgstr[1] "%s sa"
+
+#: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s at %s"
 msgstr "%s %s'de"
 
-#: src/modules/menu-item.js:381
+#: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s after %s"
 msgstr "%s %s'den sonra"
 
-#: src/modules/schedule-info.js:44
-msgid "{durationString} until {untiltext}"
-msgstr "{durationString} süresince {untiltext}"
+#: src/modules/timer-controls.js:120
+msgid "Settings"
+msgstr "Ayarlar"
 
-#: src/modules/schedule-info.js:48
-msgid "{label} (sys)"
-msgstr "{label} (sys)"
-
-#: src/modules/schedule-info.js:57
-msgctxt "absolute schedule notation"
-msgid "%a, %T"
-msgstr "%a, %T"
-
-#: src/modules/schedule-info.js:125
+#: src/modules/timer-controls.js:391
 #, javascript-format
-msgid "%s sec"
-msgid_plural "%s secs"
-msgstr[0] "%s sn"
-msgstr[1] "%s sn"
+msgid "%s (protect)"
+msgstr "%s (koruma)"
+
+#: src/prefs.js:155
+msgid "At the top"
+msgstr ""
+
+#: src/prefs.js:156
+#, fuzzy
+msgid "Below “Power Off”"
+msgstr "Kapat"
+
+#: src/prefs.js:157
+msgid "At the bottom"
+msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
@@ -355,62 +368,128 @@ msgstr ""
 "100 arasında olmalıdır."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
+msgid "Activate timer action on slider change"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
+msgid ""
+"Start the timer by moving the slider to a value greater than 0, or stop it "
+"by moving it to 0."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
 msgid "Ramp-up of non-linear shutdown slider value"
 msgstr "Doğrusal olmayan kapatma kaydırıcı değeri artışı"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:86
 msgid "Exponential ramp-up for shutdown time slider"
 msgstr "Kapatma zamanı kaydırıcısı için üstel artış"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
-#: src/ui/prefs.ui:360
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
+#: src/ui/prefs.ui:458
 msgid "Show settings button"
 msgstr "Ayarlar düğmesini göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:86
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:92
 msgid "Show/hide settings button in widget."
 msgstr "Bileşende ayarlar düğmesini göster/gizle."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
-#: src/ui/prefs.ui:404
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
+#: src/ui/prefs.ui:399
+msgid "Show timer in power menu"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
+msgid ""
+"Show/hide the shutdown timer in the power menu instead of a quick settings "
+"tile."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
+#, fuzzy
+msgid "Timer position in power menu"
+msgstr "Uyandırma kaydırıcı pozisyonu (yüzde olarak)"
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
+msgid ""
+"Where the timer is shown in the power menu: at the top, below \"Power Off\", "
+"or at the bottom."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
+#: src/ui/prefs.ui:470
 msgid "Show shutdown slider"
 msgstr "Kapatma kaydırıcısını göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:92
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
 msgid "Show/hide shutdown slider in widget."
 msgstr "Bileşende kapatma kaydırıcısını göster/gizle."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
-#: src/ui/prefs.ui:458
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
+#: src/ui/prefs.ui:422
+#, fuzzy
+msgid "Show shutdown time selection"
+msgstr "Mutlak kapatma zamanı seçimi"
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
+#, fuzzy
+msgid "Show/hide the shutdown time selection of the slider."
+msgstr "Mutlak kapatma zamanı seçimi"
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
+#: src/ui/prefs.ui:446
+#, fuzzy
+msgid "Show shutdown toggle"
+msgstr "Kapatma öğelerini göster"
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
+msgid ""
+"Show/hide the shutdown toggle everywhere, on its own switch line or next to "
+"the slider."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
+#, fuzzy
+msgid "Move shutdown togggle next to slider"
+msgstr "Kapatma kaydırıcısını göster"
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
+msgid ""
+"Move the shutdown toggle and settings button next to the slider and the time "
+"selection text to the menu subtitle. Needs \"Show shutdown slider\"."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
+#: src/ui/prefs.ui:526
 msgid "Show wake slider"
 msgstr "Uyandırma kaydırıcısını göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
 msgid "Show/hide wake slider in widget."
 msgstr "Bileşende uyandırma kaydırıcısını göster/gizle."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:103
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:144
 msgid "Show all wake items"
 msgstr "Tüm uyandırma öğelerini göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:104
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
 msgid "Show/hide all wake items in widget."
 msgstr "Bileşende tüm uyandırma öğelerini göster/gizle."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
-#: src/ui/prefs.ui:372
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:150
+#: src/ui/prefs.ui:386
 msgid "Show notification text boxes"
 msgstr "Bildirim metin kutularını göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:110
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
 msgid "Show/hide notification text boxes on screen."
 msgstr "Ekranda bildirim metin kutularını göster/gizle."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:156
 msgid "Root mode"
 msgstr "Root modu"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:116
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:157
 msgid ""
 "Set root mode on/off. In root mode powering off is done via 'pkexec' and "
 "'shutdown' terminal command."
@@ -418,12 +497,12 @@ msgstr ""
 "Root modunu aç/kapat. Root modunda kapatma işlemi 'pkexec' ve 'shutdown' "
 "terminal komutuyla yapılır."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:162
 #: src/ui/prefs.ui:122
 msgid "Show end-session dialog"
 msgstr "Oturum sonu iletişim kutusunu göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:122
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
 msgid ""
 "Show the end-session dialog for reboot and shutdown if screensaver is "
 "inactive."
@@ -431,12 +510,12 @@ msgstr ""
 "Ekran koruyucu devre dışıyken yeniden başlatma ve kapatma için oturum sonu "
 "iletişim kutusunu göster."
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:168
 msgid "Shown shutdown modes"
 msgstr "Gösterilen kapatma modları"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:128
-#: src/ui/prefs.ui:390
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
+#: src/ui/prefs.ui:495
 msgid ""
 "Comma-separated shutdown modes which are shown in the popup menu (p: "
 "poweroff, s: suspend, r: reboot)"
@@ -444,28 +523,28 @@ msgstr ""
 "Açılır menüde gösterilen virgülle ayrılmış kapatma modları (p: kapatma, s: "
 "askıya alma, r: yeniden başlatma)"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:174
 #: src/ui/prefs.ui:116
 msgid "Use mode"
 msgstr "Kullanım modu"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:134
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:175
 #: src/ui/prefs.ui:117
 msgid "Mode to use for timer action"
 msgstr "Zamanlayıcı işlemi için kullanılacak mod"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
-#: src/ui/prefs.ui:416
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:180
+#: src/ui/prefs.ui:373
 msgid "Show shutdown indicator"
 msgstr "Kapatma göstergesini göster"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:140
-#: src/ui/prefs.ui:417
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:181
+#: src/ui/prefs.ui:374
 msgid "Shows the remaining time until shutdown action"
 msgstr "Kapatma işlemine kadar kalan zamanı gösterir"
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:146
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:186
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:187
 msgid "Last selected page in the preferences."
 msgstr "Tercihlerde en son seçilen sayfa."
 
@@ -532,11 +611,11 @@ msgstr ""
 msgid "Install output"
 msgstr "Yükleme çıktısı"
 
-#: src/ui/prefs.ui:109 src/ui/prefs.ui:386
+#: src/ui/prefs.ui:109 src/ui/prefs.ui:418
 msgid "Shutdown"
 msgstr "Kapatma"
 
-#: src/ui/prefs.ui:113 src/ui/prefs.ui:243
+#: src/ui/prefs.ui:113 src/ui/prefs.ui:256
 msgid "Timer Action"
 msgstr "Zamanlayıcı İşlemi"
 
@@ -555,11 +634,11 @@ msgstr ""
 "Kapatma veya yeniden başlatma için ekstra 'shutdown -P/-r' komutunu "
 "çalıştırır"
 
-#: src/ui/prefs.ui:148 src/ui/prefs.ui:261
+#: src/ui/prefs.ui:148 src/ui/prefs.ui:274
 msgid "Timer Input"
 msgstr "Zamanlayıcı Girdisi"
 
-#: src/ui/prefs.ui:151 src/ui/prefs.ui:264
+#: src/ui/prefs.ui:151 src/ui/prefs.ui:277
 msgid "Reference start time"
 msgstr "Referans başlangıç zamanı"
 
@@ -571,7 +650,7 @@ msgstr "Seçenekler: şimdi, SS:DD"
 msgid "Shutdown slider position (in &#37;)"
 msgstr "Kapatma kaydırıcı pozisyonu (yüzde olarak)"
 
-#: src/ui/prefs.ui:199 src/ui/prefs.ui:312
+#: src/ui/prefs.ui:199 src/ui/prefs.ui:325
 msgid "Non-linear scaling or 0 to disable"
 msgstr "Doğrusal olmayan ölçeklendirme veya devre dışı bırakmak için 0"
 
@@ -579,45 +658,84 @@ msgstr "Doğrusal olmayan ölçeklendirme veya devre dışı bırakmak için 0"
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr "Maksimum kapatma zamanlayıcı değeri (dakika olarak)"
 
-#: src/ui/prefs.ui:247
+#: src/ui/prefs.ui:237
+#, fuzzy
+msgid "Activate shutdown timer on slider change"
+msgstr "Mutlak kapatma zamanı seçimi"
+
+#: src/ui/prefs.ui:238
+msgid ""
+"Start the timer by moving the slider to a value greater than 0, or stop it "
+"by moving it to 0"
+msgstr ""
+
+#: src/ui/prefs.ui:260
 msgid "Toggle wake with timer action"
 msgstr "Zamanlayıcı işlemi ile uyandırmayı aç/kapat"
 
-#: src/ui/prefs.ui:265
+#: src/ui/prefs.ui:278
 msgid "Options: now, shutdown, HH:MM"
 msgstr "Seçenekler: şimdi, kapatma, SS:DD"
 
-#: src/ui/prefs.ui:278 src/ui/prefs.ui:296
+#: src/ui/prefs.ui:291 src/ui/prefs.ui:309
 msgid "Wake slider position (in &#37;)"
 msgstr "Uyandırma kaydırıcı pozisyonu (yüzde olarak)"
 
-#: src/ui/prefs.ui:331
+#: src/ui/prefs.ui:344
 msgid "Maximum wake timer value (in minutes)"
 msgstr "Maksimum uyandırma zamanlayıcı değeri (dakika olarak)"
 
-#: src/ui/prefs.ui:352
+#: src/ui/prefs.ui:365
 msgid "Display"
 msgstr "Görünüm"
 
-#: src/ui/prefs.ui:356
+#: src/ui/prefs.ui:369
 msgid "General"
 msgstr "Genel"
 
-#: src/ui/prefs.ui:389
-msgid "Show shutdown items"
-msgstr "Kapatma öğelerini göster"
+#: src/ui/prefs.ui:400
+msgid "Show the timer in the power menu instead of a quick settings tile"
+msgstr ""
 
-#: src/ui/prefs.ui:429
+#: src/ui/prefs.ui:411
+msgid "Position in power menu"
+msgstr ""
+
+#: src/ui/prefs.ui:434
+#, fuzzy
 msgid "Absolute shutdown time selection"
 msgstr "Mutlak kapatma zamanı seçimi"
 
-#: src/ui/prefs.ui:446
+#: src/ui/prefs.ui:482
+#, fuzzy
+msgid "Move shutdown toggle next to slider"
+msgstr "Kapatma kaydırıcısını göster"
+
+#: src/ui/prefs.ui:483
+msgid ""
+"Move the shutdown toggle and settings button next to the slider and the time "
+"selection text to the menu subtitle"
+msgstr ""
+
+#: src/ui/prefs.ui:494
+msgid "Show shutdown items"
+msgstr "Kapatma öğelerini göster"
+
+#: src/ui/prefs.ui:514
 msgid "Show wake items"
 msgstr "Uyandırma öğelerini göster"
 
-#: src/ui/prefs.ui:470
+#: src/ui/prefs.ui:538
 msgid "Absolute wake time selection"
 msgstr "Mutlak uyandırma zamanı seçimi"
+
+#, fuzzy
+#~ msgid "Absolute shutdown time"
+#~ msgstr "Mutlak kapatma zamanı seçimi"
+
+#, fuzzy
+#~ msgid "Show shutdown time in menu header"
+#~ msgstr "Kapatma kaydırıcısını göster"
 
 #~ msgctxt "checktext"
 #~ msgid "suspend then hibernate"

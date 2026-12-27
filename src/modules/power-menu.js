@@ -79,7 +79,9 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
       'show-shutdown-slider-value',
       'show-wake-slider-value',
       'shutdown-activate-on-slider-value',
-      'show-shutdown-time-in-header-value',
+      'show-shutdown-time-selection-value',
+      'show-shutdown-toggle-value',
+      'move-shutdown-toggle-next-to-slider-value',
     ].map(key =>
       this._settings.connect(`changed::${key}`, () => this._place())
     );
@@ -123,9 +125,11 @@ export class PowerMenuItem extends PopupMenu.PopupMenuSection {
     if (!this.enabled) return false;
     if (this._settings.get_string('power-menu-position-value') === 'bottom')
       return true;
-    const lines = this.controls._getMenuItems().filter(
-      i => i.visible && !(i instanceof PopupMenu.PopupSeparatorMenuItem)
-    );
+    const lines = this.controls
+      ._getMenuItems()
+      .filter(
+        i => i.visible && !(i instanceof PopupMenu.PopupSeparatorMenuItem)
+      );
     return lines.length > 1;
   }
 

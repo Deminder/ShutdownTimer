@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer 56\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:20+0300\n"
+"POT-Creation-Date: 2026-12-27 22:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,7 +46,7 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
-#: src/dbus-service/action.js:195 src/ui/prefs.ui:252 src/ui/prefs.ui:486
+#: src/dbus-service/action.js:195 src/ui/prefs.ui:252 src/ui/prefs.ui:510
 msgid "Wake"
 msgstr ""
 
@@ -240,20 +240,20 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/modules/timer-controls.js:349
+#: src/modules/timer-controls.js:391
 #, javascript-format
 msgid "%s (protect)"
 msgstr ""
 
-#: src/prefs.js:153
+#: src/prefs.js:155
 msgid "At the top"
 msgstr ""
 
-#: src/prefs.js:154
+#: src/prefs.js:156
 msgid "Below “Power Off”"
 msgstr ""
 
-#: src/prefs.js:155
+#: src/prefs.js:157
 msgid "At the bottom"
 msgstr ""
 
@@ -355,13 +355,13 @@ msgid ""
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
-#: src/ui/prefs.ui:237
 msgid "Activate timer action on slider change"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
 msgid ""
-"Moving the shutdown slider starts the timer. Moving it to 0 stops the timer."
+"Start the timer by moving the slider to a value greater than 0, or stop it "
+"by moving it to 0."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
@@ -373,7 +373,7 @@ msgid "Exponential ramp-up for shutdown time slider"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
-#: src/ui/prefs.ui:373
+#: src/ui/prefs.ui:458
 msgid "Show settings button"
 msgstr ""
 
@@ -382,13 +382,14 @@ msgid "Show/hide settings button in widget."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
-#: src/ui/prefs.ui:398
+#: src/ui/prefs.ui:399
 msgid "Show timer in power menu"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
 msgid ""
-"Show the shutdown timer in the power menu instead of a quick settings tile."
+"Show/hide the shutdown timer in the power menu instead of a quick settings "
+"tile."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
@@ -402,7 +403,7 @@ msgid ""
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
-#: src/ui/prefs.ui:435
+#: src/ui/prefs.ui:470
 msgid "Show shutdown slider"
 msgstr ""
 
@@ -411,96 +412,115 @@ msgid "Show/hide shutdown slider in widget."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
-#: src/ui/prefs.ui:447
-msgid "Show shutdown time in menu header"
+#: src/ui/prefs.ui:422
+msgid "Show shutdown time selection"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
-msgid ""
-"Show the shutdown time of the slider in the menu header instead of the "
-"switch line. Needs \"Activate timer action on slider change\"."
+msgid "Show/hide the shutdown time selection of the slider."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
-#: src/ui/prefs.ui:502
-msgid "Show wake slider"
+#: src/ui/prefs.ui:446
+msgid "Show shutdown toggle"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
-msgid "Show/hide wake slider in widget."
+msgid ""
+"Show/hide the shutdown toggle everywhere, on its own switch line or next to "
+"the slider."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
-msgid "Show all wake items"
+msgid "Move shutdown togggle next to slider"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
-msgid "Show/hide all wake items in widget."
+msgid ""
+"Move the shutdown toggle and settings button next to the slider and the time "
+"selection text to the menu subtitle. Needs \"Show shutdown slider\"."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
-#: src/ui/prefs.ui:385
-msgid "Show notification text boxes"
+#: src/ui/prefs.ui:526
+msgid "Show wake slider"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
-msgid "Show/hide notification text boxes on screen."
+msgid "Show/hide wake slider in widget."
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:144
-msgid "Root mode"
+msgid "Show all wake items"
 msgstr ""
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
+msgid "Show/hide all wake items in widget."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:150
+#: src/ui/prefs.ui:386
+msgid "Show notification text boxes"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
+msgid "Show/hide notification text boxes on screen."
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:156
+msgid "Root mode"
+msgstr ""
+
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:157
 msgid ""
 "Set root mode on/off. In root mode powering off is done via 'pkexec' and "
 "'shutdown' terminal command."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:150
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:162
 #: src/ui/prefs.ui:122
 msgid "Show end-session dialog"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
 msgid ""
 "Show the end-session dialog for reboot and shutdown if screensaver is "
 "inactive."
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:156
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:168
 msgid "Shown shutdown modes"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:157
-#: src/ui/prefs.ui:421
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
+#: src/ui/prefs.ui:495
 msgid ""
 "Comma-separated shutdown modes which are shown in the popup menu (p: "
 "poweroff, s: suspend, r: reboot)"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:162
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:174
 #: src/ui/prefs.ui:116
 msgid "Use mode"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:175
 #: src/ui/prefs.ui:117
 msgid "Mode to use for timer action"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:168
-#: src/ui/prefs.ui:460
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:180
+#: src/ui/prefs.ui:373
 msgid "Show shutdown indicator"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
-#: src/ui/prefs.ui:461
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:181
+#: src/ui/prefs.ui:374
 msgid "Shows the remaining time until shutdown action"
 msgstr ""
 
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:174
-#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:175
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:186
+#: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:187
 msgid "Last selected page in the preferences."
 msgstr ""
 
@@ -565,7 +585,7 @@ msgstr ""
 msgid "Install output"
 msgstr ""
 
-#: src/ui/prefs.ui:109 src/ui/prefs.ui:417
+#: src/ui/prefs.ui:109 src/ui/prefs.ui:418
 msgid "Shutdown"
 msgstr ""
 
@@ -609,8 +629,14 @@ msgstr ""
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr ""
 
+#: src/ui/prefs.ui:237
+msgid "Activate shutdown timer on slider change"
+msgstr ""
+
 #: src/ui/prefs.ui:238
-msgid "Moving the slider starts the timer. Moving it to 0 stops it."
+msgid ""
+"Start the timer by moving the slider to a value greater than 0, or stop it "
+"by moving it to 0"
 msgstr ""
 
 #: src/ui/prefs.ui:260
@@ -637,32 +663,36 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: src/ui/prefs.ui:399
-msgid "Shows the timer in the power menu instead of a quick settings tile."
+#: src/ui/prefs.ui:400
+msgid "Show the timer in the power menu instead of a quick settings tile"
 msgstr ""
 
-#: src/ui/prefs.ui:410
+#: src/ui/prefs.ui:411
 msgid "Position in power menu"
 msgstr ""
 
-#: src/ui/prefs.ui:420
-msgid "Show shutdown items"
-msgstr ""
-
-#: src/ui/prefs.ui:448
-msgid ""
-"Shows the slider time in the menu header instead of the switch line. Needs "
-"“Activate timer action on slider change”."
-msgstr ""
-
-#: src/ui/prefs.ui:473
+#: src/ui/prefs.ui:434
 msgid "Absolute shutdown time selection"
 msgstr ""
 
-#: src/ui/prefs.ui:490
-msgid "Show wake items"
+#: src/ui/prefs.ui:482
+msgid "Move shutdown toggle next to slider"
+msgstr ""
+
+#: src/ui/prefs.ui:483
+msgid ""
+"Move the shutdown toggle and settings button next to the slider and the time "
+"selection text to the menu subtitle"
+msgstr ""
+
+#: src/ui/prefs.ui:494
+msgid "Show shutdown items"
 msgstr ""
 
 #: src/ui/prefs.ui:514
+msgid "Show wake items"
+msgstr ""
+
+#: src/ui/prefs.ui:538
 msgid "Absolute wake time selection"
 msgstr ""
