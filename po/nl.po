@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer GNOME Shell Extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:54+0100\n"
+"POT-Creation-Date: 2026-12-27 23:15+0100\n"
 "PO-Revision-Date: 2022-11-01 23:29+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch\n"
@@ -20,61 +20,73 @@ msgstr ""
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
+# AI generated
 #: src/dbus-service/action.js:188
 msgid "Suspend then Hibernate"
-msgstr ""
+msgstr "Pauzestand en daarna slaapstand"
 
+# AI generated
 #: src/dbus-service/action.js:189
 msgid "Hybrid Sleep"
-msgstr ""
+msgstr "Hybride slaapstand"
 
+# AI generated
 #: src/dbus-service/action.js:190
 msgid "Hibernate"
-msgstr ""
+msgstr "Slaapstand"
 
+# AI generated
 #: src/dbus-service/action.js:191
 msgid "Halt"
-msgstr ""
+msgstr "Stoppen"
 
 #: src/dbus-service/action.js:192
 msgid "Suspend"
 msgstr "Pauzestand"
 
+# AI generated
 #: src/dbus-service/action.js:193
 msgid "Power Off"
-msgstr ""
+msgstr "Uitschakelen"
 
+# AI generated
 #: src/dbus-service/action.js:194
 msgid "Restart"
-msgstr ""
+msgstr "Herstarten"
 
+# AI generated
 #: src/dbus-service/action.js:195 src/ui/prefs.ui:252 src/ui/prefs.ui:510
 msgid "Wake"
-msgstr ""
+msgstr "Wekker"
 
+# AI generated
 #: src/dbus-service/action.js:196
 msgid "No Wake"
-msgstr ""
+msgstr "Geen wekker"
 
+# AI generated
 #: src/dbus-service/action.js:202
 msgctxt "untiltext"
 msgid "suspend and hibernate"
-msgstr ""
+msgstr "pauzestand en slaapstand"
 
+# AI generated
 #: src/dbus-service/action.js:203
 msgctxt "untiltext"
 msgid "hybrid sleep"
-msgstr ""
+msgstr "hybride slaapstand"
 
+# AI generated
 #: src/dbus-service/action.js:204
 msgctxt "untiltext"
 msgid "hibernate"
-msgstr ""
+msgstr "slaapstand"
 
+# AI generated
 #: src/dbus-service/action.js:205
 msgctxt "untiltext"
 msgid "halt"
-msgstr ""
+msgstr "stoppen"
 
 #: src/dbus-service/action.js:206
 msgctxt "untiltext"
@@ -86,27 +98,32 @@ msgctxt "untiltext"
 msgid "shutdown"
 msgstr "afsluiten"
 
+# AI generated
 #: src/dbus-service/action.js:208
 msgctxt "untiltext"
 msgid "reboot"
-msgstr ""
+msgstr "herstarten"
 
+# AI generated
 #: src/dbus-service/action.js:209
 msgctxt "untiltext"
 msgid "wakeup"
-msgstr ""
+msgstr "wekken"
 
+# AI generated
 #: src/dbus-service/control.js:72
 msgid "Can not cancel root process!"
-msgstr ""
+msgstr "Kan rootproces niet annuleren!"
 
+# AI generated
 #: src/dbus-service/control.js:74
 msgid "CANCEL"
-msgstr ""
+msgstr "ANNULEREN"
 
+# AI generated
 #: src/dbus-service/control.js:200
 msgid "Privileged script installation required!"
-msgstr ""
+msgstr "Installatie van geprivilegieerd script vereist!"
 
 #: src/dbus-service/timer.js:105
 #, javascript-format
@@ -133,11 +150,13 @@ msgstr[1] "%s minuten"
 msgid "Shutdown Timer stopped"
 msgstr "Afsluitklok is gestopt"
 
+# AI generated
 #: src/dbus-service/timer.js:170
 #, javascript-format
 msgid "%s is not supported!"
-msgstr ""
+msgstr "%s wordt niet ondersteund!"
 
+# AI generated
 #: src/dbus-service/timer.js:208 src/dbus-service/timer.js:278
 #, javascript-format
 msgctxt "Error"
@@ -145,79 +164,95 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"%s\n"
+"%s"
 
+# AI generated
 #: src/dbus-service/timer.js:208
 msgid "Wake action failed!"
-msgstr ""
+msgstr "Wekactie mislukt!"
 
+# AI generated
 #: src/dbus-service/timer.js:220
 #, javascript-format
 msgid "Unknown shutdown action: \"%s\"!"
-msgstr ""
+msgstr "Onbekende afsluitactie: \"%s\"!"
 
+# AI generated
 #: src/dbus-service/timer.js:278
 msgid "Root mode protection failed!"
-msgstr ""
+msgstr "Rootmodusbeveiliging mislukt!"
 
+# AI generated
 #: src/modules/install.js:32
 msgid "START"
-msgstr ""
+msgstr "START"
 
+# AI generated
 #: src/modules/install.js:42
 msgid "END"
-msgstr ""
+msgstr "EINDE"
 
+# AI generated
 #: src/modules/install.js:44
 msgid "FAIL"
-msgstr ""
+msgstr "MISLUKT"
 
+# AI generated
 #: src/modules/install.js:62
 msgid "install"
-msgstr ""
+msgstr "installatie"
 
+# AI generated
 #: src/modules/install.js:62
 msgid "uninstall"
-msgstr ""
+msgstr "deïnstallatie"
 
 #: src/modules/menu-item.js:73 src/modules/menu-item.js:174
 msgid "Shutdown Timer"
 msgstr "Afsluitklok"
 
+# AI generated
 #: src/modules/menu-item.js:150
 msgid "now"
-msgstr ""
+msgstr "nu"
 
 #: src/modules/schedule-info.js:48
 msgid "{durationString} until {untiltext}"
 msgstr "{durationString} tot {untiltext}"
 
+# AI generated
 #: src/modules/schedule-info.js:52
 msgid "{label} (sys)"
-msgstr ""
+msgstr "{label} (sys)"
 
+# AI generated
 #: src/modules/schedule-info.js:61
 msgctxt "absolute schedule notation"
 msgid "%a, %T"
-msgstr ""
+msgstr "%a, %T"
 
+# AI generated
 #: src/modules/schedule-info.js:129
 #, javascript-format
 msgid "%s sec"
 msgid_plural "%s secs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s seconde"
+msgstr[1] "%s seconden"
 
+# AI generated
 #: src/modules/schedule-info.js:133 src/modules/schedule-info.js:168
 #, javascript-format
 msgid "%s min"
 msgid_plural "%s mins"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s minuut"
+msgstr[1] "%s minuten"
 
+# AI generated
 #: src/modules/schedule-info.js:164 src/modules/schedule-info.js:185
 msgctxt "absolute time notation"
 msgid "%a, %R"
-msgstr ""
+msgstr "%a, %R"
 
 #: src/modules/schedule-info.js:167
 #, javascript-format
@@ -226,38 +261,44 @@ msgid_plural "%s hrs"
 msgstr[0] "%s uur"
 msgstr[1] "%s uren"
 
+# AI generated
 #: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s at %s"
-msgstr ""
+msgstr "%s om %s"
 
+# AI generated
 #: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s after %s"
-msgstr ""
+msgstr "%s na %s"
 
-#: src/modules/timer-controls.js:120
+#: src/modules/timer-controls.js:125
 msgid "Settings"
 msgstr "Voorkeuren"
 
-#: src/modules/timer-controls.js:391
+# AI generated
+#: src/modules/timer-controls.js:408
 #, javascript-format
 msgid "%s (protect)"
-msgstr ""
+msgstr "%s (beveiligd)"
 
+# AI generated
 #: src/prefs.js:155
 msgid "At the top"
-msgstr ""
+msgstr "Bovenaan"
 
+# AI generated
 #: src/prefs.js:156
 msgid "Below “Power Off”"
-msgstr ""
+msgstr "Onder “Uitschakelen”"
 
+# AI generated
 #: src/prefs.js:157
 msgid "At the bottom"
-msgstr ""
+msgstr "Onderaan"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
@@ -283,54 +324,69 @@ msgstr ""
 "Stel de maximale tijdwaarde van de schuifbalkpositie in (in minuten). "
 "Nulwaarden zijn ongeldig."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:25
 msgid "Reference start time for shutdown"
-msgstr ""
+msgstr "Referentie-starttijd voor afsluiten"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:26
 msgid "Reference start time for shutdown either now or HH:MM"
-msgstr ""
+msgstr "Referentie-starttijd voor afsluiten, nu of HH:MM"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:31
 msgid "Display shutdown time as absolute timestamp"
-msgstr ""
+msgstr "Sluitingstijd weergeven als absolute tijdsaanduiding"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:32
 msgid "Display shutdown time as absolute timestamp \"HH:MM\""
-msgstr ""
+msgstr "Sluitingstijd weergeven als absolute tijdsaanduiding \"HH:MM\""
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:37
 msgid "Reference start time for wake"
-msgstr ""
+msgstr "Referentie-starttijd voor wekken"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:38
 msgid "Reference start time for wake either now, shutdown, or HH:MM"
-msgstr ""
+msgstr "Referentie-starttijd voor wekken, nu, afsluiten of HH:MM"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:43
 msgid "Display wake time as absolute timestamp"
-msgstr ""
+msgstr "Wektijd weergeven als absolute tijdsaanduiding"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:44
 msgid "Display wake time as absolute timestamp \"HH:MM\""
-msgstr ""
+msgstr "Wektijd weergeven als absolute tijdsaanduiding \"HH:MM\""
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:49
 msgid "Automatically start and stop wake on shutdown timer toggle"
 msgstr ""
+"Wekker automatisch starten en stoppen bij het schakelen van de afsluitklok"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:50
 msgid ""
 "Enable/Disable the wake alarm when the shutdown timer is started/stopped."
 msgstr ""
+"De wekker in-/uitschakelen wanneer de afsluitklok wordt gestart/gestopt."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:55
 msgid "Scheduled shutdown timestamp."
-msgstr ""
+msgstr "Tijdsaanduiding van geplande afsluiting."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:56
 msgid "Unix time in seconds of scheduled shutdown or -1 if disabled."
 msgstr ""
+"Unixtijd in seconden van geplande afsluiting of -1 indien uitgeschakeld."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:61
 msgid "Wake slider position (in percent)"
@@ -344,13 +400,15 @@ msgstr ""
 "Stel de wakkerbalkpositie in als procent van de maximale tijd. De waarde "
 "moet tussen de 0 en 100 liggen."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:67
 msgid "Ramp-up of non-linear wake slider value"
-msgstr ""
+msgstr "Oplopende helling van niet-lineaire wakkerbalkwaarde"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:68
 msgid "Exponential ramp-up for wake time slider"
-msgstr ""
+msgstr "Exponentiële oplopende helling voor wektijdschuifbalk"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:73
 msgid "Shutdown slider position (in percent)"
@@ -364,23 +422,29 @@ msgstr ""
 "Stel de schuifbalkpositie in als procent van de maximale tijd. De waarde "
 "moet tussen de 0 en 100 liggen."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
 msgid "Activate timer action on slider change"
-msgstr ""
+msgstr "Timeractie activeren bij verandering van de schuifbalk"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0."
 msgstr ""
+"Start de klok door de schuifbalk naar een waarde groter dan 0 te "
+"verplaatsen, of stop die door deze naar 0 te verplaatsen."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
 msgid "Ramp-up of non-linear shutdown slider value"
-msgstr ""
+msgstr "Oplopende helling van niet-lineaire afsluitschuifbalkwaarde"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:86
 msgid "Exponential ramp-up for shutdown time slider"
-msgstr ""
+msgstr "Exponentiële oplopende helling voor afsluittijdschuifbalk"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
 #: src/ui/prefs.ui:458
@@ -391,96 +455,115 @@ msgstr "Voorkeurenknop tonen"
 msgid "Show/hide settings button in widget."
 msgstr "Toon/Verberg de voorkeurenknop op de widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
 #: src/ui/prefs.ui:399
 msgid "Show timer in power menu"
-msgstr ""
+msgstr "Klok tonen in uitschakelmenu"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
 msgid ""
 "Show/hide the shutdown timer in the power menu instead of a quick settings "
 "tile."
 msgstr ""
+"Toon/Verberg de afsluitklok in het uitschakelmenu in plaats van een item in "
+"het snelmenu."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
-#, fuzzy
 msgid "Timer position in power menu"
-msgstr "Schuifbalkpositie voor Wekker (in procenten)"
+msgstr "Positie van de klok in het uitschakelmenu"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
 msgid ""
 "Where the timer is shown in the power menu: at the top, below \"Power Off\", "
 "or at the bottom."
 msgstr ""
+"Waar de klok in het uitschakelmenu wordt getoond: bovenaan, onder "
+"\"Uitschakelen\" of onderaan."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
 #: src/ui/prefs.ui:470
 msgid "Show shutdown slider"
-msgstr ""
+msgstr "Schuifbalk voor afsluiten tonen"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
 msgid "Show/hide shutdown slider in widget."
 msgstr "Toon/Verberg de schuifbalk op de widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
 #: src/ui/prefs.ui:422
-#, fuzzy
 msgid "Show shutdown time selection"
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Selectie van sluitingstijd tonen"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
-#, fuzzy
 msgid "Show/hide the shutdown time selection of the slider."
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Toon/Verberg de selectie van de sluitingstijd van de schuifbalk."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
 #: src/ui/prefs.ui:446
-#, fuzzy
 msgid "Show shutdown toggle"
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Afsluitschakelaar tonen"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
 msgid ""
 "Show/hide the shutdown toggle everywhere, on its own switch line or next to "
 "the slider."
 msgstr ""
+"Toon/Verberg de afsluitschakelaar overal, op een eigen schakelregel of naast "
+"de schuifbalk."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
-#, fuzzy
 msgid "Move shutdown togggle next to slider"
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Verplaats de afsluitschakelaar naast de schuifbalk"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle. Needs \"Show shutdown slider\"."
 msgstr ""
+"Verplaats de afsluitschakelaar en de voorkeurenknop naast de schuifbalk en "
+"de tekst voor tijdselectie naar het ondertitel van het menu. Vereist "
+"\"Schuifbalk voor afsluiten tonen\"."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
 #: src/ui/prefs.ui:526
 msgid "Show wake slider"
-msgstr ""
+msgstr "Wakkerbalk tonen"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
 msgid "Show/hide wake slider in widget."
 msgstr "Toon/Verberg de wakkerbalk op de widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:144
 msgid "Show all wake items"
-msgstr ""
+msgstr "Alle wekitems tonen"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
 msgid "Show/hide all wake items in widget."
 msgstr "Toon/Verberg de wakkerbalk op de widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:150
 #: src/ui/prefs.ui:386
 msgid "Show notification text boxes"
-msgstr ""
+msgstr "Meldingstextboxen tonen"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
 msgid "Show/hide notification text boxes on screen."
-msgstr ""
+msgstr "Toon/Verberg meldingstextboxen op het scherm."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:156
 msgid "Root mode"
@@ -494,176 +577,220 @@ msgstr ""
 "Schakel de rootmodus in/uit. In de rootmodus wordt het uitschakelen van de "
 "computer uitgevoerd met de opdrachten ‘pkexec’ en ‘shutdown’."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:162
 #: src/ui/prefs.ui:122
 msgid "Show end-session dialog"
-msgstr ""
+msgstr "Eindsessiedialoog tonen"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
 msgid ""
 "Show the end-session dialog for reboot and shutdown if screensaver is "
 "inactive."
 msgstr ""
+"Toon de eindsessiedialoog voor herstarten en afsluiten als de "
+"schermbeveiliging inactief is."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:168
 msgid "Shown shutdown modes"
-msgstr ""
+msgstr "Getoonde afsluitmodi"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
 #: src/ui/prefs.ui:495
 msgid ""
 "Comma-separated shutdown modes which are shown in the popup menu (p: "
 "poweroff, s: suspend, r: reboot)"
 msgstr ""
+"Door komma's gescheiden afsluitmodi die in het pop-upmenu worden getoond (p: "
+"poweroff, s: suspend, r: reboot)"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:174
 #: src/ui/prefs.ui:116
 msgid "Use mode"
-msgstr ""
+msgstr "Te gebruiken modus"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:175
 #: src/ui/prefs.ui:117
 msgid "Mode to use for timer action"
-msgstr ""
+msgstr "Modus die moet worden gebruikt voor timeractie"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:180
 #: src/ui/prefs.ui:373
 msgid "Show shutdown indicator"
-msgstr ""
+msgstr "Afsluitindicator tonen"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:181
 #: src/ui/prefs.ui:374
 msgid "Shows the remaining time until shutdown action"
-msgstr ""
+msgstr "Toont de resterende tijd tot de afsluitactie"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:186
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:187
 msgid "Last selected page in the preferences."
-msgstr ""
+msgstr "Laatst geselecteerde pagina in de voorkeuren."
 
+# AI generated
 #: src/tool/installer.sh:85
 msgid "Failed"
-msgstr ""
+msgstr "Mislukt"
 
+# AI generated
 #: src/tool/installer.sh:87
 msgid "Success"
-msgstr ""
+msgstr "Gelukt"
 
+# AI generated
 #: src/tool/installer.sh:227 src/tool/installer.sh:234
 #: src/tool/installer.sh:239
 msgid "Installing"
-msgstr ""
+msgstr "Installatie"
 
+# AI generated
 #: src/tool/installer.sh:227 src/tool/installer.sh:263
 #: src/tool/installer.sh:291
 msgid "tool"
-msgstr ""
+msgstr "hulpmiddel"
 
+# AI generated
 #: src/tool/installer.sh:233
 msgid "Using legacy policykit install"
-msgstr ""
+msgstr "Gebruik van verouderde policykit-installatie"
 
+# AI generated
 #: src/tool/installer.sh:234 src/tool/installer.sh:270
 msgid "policykit action"
-msgstr ""
+msgstr "policykitactie"
 
+# AI generated
 #: src/tool/installer.sh:239 src/tool/installer.sh:277
 #: src/tool/installer.sh:292
 msgid "policykit rule"
-msgstr ""
+msgstr "policykitregel"
 
+# AI generated
 #: src/tool/installer.sh:263 src/tool/installer.sh:270
 #: src/tool/installer.sh:277 src/tool/installer.sh:282
 msgid "Uninstalling"
-msgstr ""
+msgstr "Deïnstallatie"
 
+# AI generated
 #: src/tool/installer.sh:264 src/tool/installer.sh:271
 #: src/tool/installer.sh:278 src/tool/installer.sh:285
 msgid "cannot remove"
-msgstr ""
+msgstr "kan niet verwijderen"
 
+# AI generated
 #: src/tool/installer.sh:287
 msgid "not installed at"
-msgstr ""
+msgstr "niet geïnstalleerd op"
 
+# AI generated
 #: src/ui/prefs.ui:63
 msgid "Install"
-msgstr ""
+msgstr "Installeren"
 
+# AI generated
 #: src/ui/prefs.ui:70
 msgid "Install/Uninstall privileges for this user"
-msgstr ""
+msgstr "Rechten installeren/deïnstalleren voor deze gebruiker"
 
+# AI generated
 #: src/ui/prefs.ui:71
 msgid "Setup a privileged script and give user access via polkit"
 msgstr ""
+"Een geprivilegieerd script instellen en gebruiker toegang geven via polkit"
 
+# AI generated
 #: src/ui/prefs.ui:82
 msgid "Install output"
-msgstr ""
+msgstr "Installatie-uitvoer"
 
 #: src/ui/prefs.ui:109 src/ui/prefs.ui:418
 msgid "Shutdown"
 msgstr "Afsluitklok"
 
+# AI generated
 #: src/ui/prefs.ui:113 src/ui/prefs.ui:256
 msgid "Timer Action"
-msgstr ""
+msgstr "Timeractie"
 
+# AI generated
 #: src/ui/prefs.ui:123
 msgid "Shown for reboot and shutdown if screensaver is inactive"
 msgstr ""
+"Getoond voor herstarten en afsluiten als de schermbeveiliging inactief is"
 
+# AI generated
 #: src/ui/prefs.ui:134
 msgid "Toggle root shutdown with shutdown timer"
-msgstr ""
+msgstr "Root-afsluiten schakelen met de afsluitklok"
 
+# AI generated
 #: src/ui/prefs.ui:135
 msgid "Runs extra 'shutdown -P/-r' command for shutdown or reboot"
-msgstr ""
+msgstr "Voert extra 'shutdown -P/-r'-opdracht uit voor afsluiten of herstarten"
 
+# AI generated
 #: src/ui/prefs.ui:148 src/ui/prefs.ui:274
 msgid "Timer Input"
-msgstr ""
+msgstr "Timerinvoer"
 
+# AI generated
 #: src/ui/prefs.ui:151 src/ui/prefs.ui:277
 msgid "Reference start time"
-msgstr ""
+msgstr "Referentie-starttijd"
 
+# AI generated
 #: src/ui/prefs.ui:152
 msgid "Options: now, HH:MM"
-msgstr ""
+msgstr "Opties: now, HH:MM (now: nu, HH: uur, MM: minuut)"
 
 #: src/ui/prefs.ui:165 src/ui/prefs.ui:183
 msgid "Shutdown slider position (in &#37;)"
 msgstr "Schuifbalkpositie"
 
+# AI generated
 #: src/ui/prefs.ui:199 src/ui/prefs.ui:325
 msgid "Non-linear scaling or 0 to disable"
-msgstr ""
+msgstr "Niet-lineaire schaling of 0 om uit te schakelen"
 
 #: src/ui/prefs.ui:218
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr "Maximale tijdklokwaarde (in minuten)"
 
+# AI generated
 #: src/ui/prefs.ui:237
-#, fuzzy
 msgid "Activate shutdown timer on slider change"
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Afsluitklok activeren bij verandering van de schuifbalk"
 
+# AI generated
 #: src/ui/prefs.ui:238
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0"
 msgstr ""
+"Start de klok door de schuifbalk naar een waarde groter dan 0 te "
+"verplaatsen, of stop die door deze naar 0 te verplaatsen"
 
+# AI generated
 #: src/ui/prefs.ui:260
 msgid "Toggle wake with timer action"
-msgstr ""
+msgstr "Wekker schakelen met timeractie"
 
+# AI generated
 #: src/ui/prefs.ui:278
 msgid "Options: now, shutdown, HH:MM"
 msgstr ""
+"Opties: now, shutdown, HH:MM (now: nu, shutdown: afsluiten, HH: uur, MM: "
+"minuut)"
 
 #: src/ui/prefs.ui:291 src/ui/prefs.ui:309
 msgid "Wake slider position (in &#37;)"
@@ -673,51 +800,61 @@ msgstr "Wakkerbalkpositie"
 msgid "Maximum wake timer value (in minutes)"
 msgstr "Maximale tijdklokwaarde (in minuten)"
 
+# AI generated
 #: src/ui/prefs.ui:365
 msgid "Display"
-msgstr ""
+msgstr "Weergave"
 
+# AI generated
 #: src/ui/prefs.ui:369
 msgid "General"
-msgstr ""
+msgstr "Algemeen"
 
+# AI generated
 #: src/ui/prefs.ui:400
 msgid "Show the timer in the power menu instead of a quick settings tile"
 msgstr ""
+"Toon de klok in het uitschakelmenu in plaats van een item in het snelmenu"
 
+# AI generated
 #: src/ui/prefs.ui:411
 msgid "Position in power menu"
-msgstr ""
+msgstr "Positie in het uitschakelmenu"
 
+# AI generated
 #: src/ui/prefs.ui:434
-#, fuzzy
 msgid "Absolute shutdown time selection"
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Absolute selectie van sluitingstijd"
 
+# AI generated
 #: src/ui/prefs.ui:482
-#, fuzzy
 msgid "Move shutdown toggle next to slider"
-msgstr "Maximale tijdklokwaarde (in minuten)"
+msgstr "Verplaats de afsluitschakelaar naast de schuifbalk"
 
+# AI generated
 #: src/ui/prefs.ui:483
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle"
 msgstr ""
+"Verplaats de afsluitschakelaar en de voorkeurenknop naast de schuifbalk en "
+"de tekst voor tijdselectie naar het ondertitel van het menu"
 
+# AI generated
 #: src/ui/prefs.ui:494
 msgid "Show shutdown items"
-msgstr ""
+msgstr "Afsluititems tonen"
 
+# AI generated
 #: src/ui/prefs.ui:514
 msgid "Show wake items"
-msgstr ""
+msgstr "Wekitems tonen"
 
+# AI generated
 #: src/ui/prefs.ui:538
 msgid "Absolute wake time selection"
-msgstr ""
+msgstr "Absolute selectie van wektijd"
 
-#, fuzzy
 #~ msgid "Absolute shutdown time"
 #~ msgstr "Maximale tijdklokwaarde (in minuten)"
 

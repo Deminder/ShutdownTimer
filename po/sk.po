@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShutdownTimer v45\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:54+0100\n"
+"POT-Creation-Date: 2026-12-27 23:15+0100\n"
 "PO-Revision-Date: 2024-07-05 21:52+0200\n"
 "Last-Translator: Jozef Gaal <preklady@mayday.sk>\n"
 "Language-Team: Jozef Gaál <preklady@mayday.sk>\n"
@@ -153,10 +153,11 @@ msgstr ""
 msgid "Wake action failed!"
 msgstr "Akcia prebudenia zlyhala!"
 
+# AI generated
 #: src/dbus-service/timer.js:220
 #, javascript-format
 msgid "Unknown shutdown action: \"%s\"!"
-msgstr ""
+msgstr "Neznáma akcia vypnutia: \"%s\"!"
 
 #: src/dbus-service/timer.js:278
 msgid "Root mode protection failed!"
@@ -246,27 +247,29 @@ msgctxt "WakeButtonText"
 msgid "%s after %s"
 msgstr "%s o %s"
 
-#: src/modules/timer-controls.js:120
+#: src/modules/timer-controls.js:125
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: src/modules/timer-controls.js:391
+#: src/modules/timer-controls.js:408
 #, javascript-format
 msgid "%s (protect)"
 msgstr "%s (chránené)"
 
+# AI generated
 #: src/prefs.js:155
 msgid "At the top"
-msgstr ""
+msgstr "Hore"
 
+# AI generated
 #: src/prefs.js:156
-#, fuzzy
 msgid "Below “Power Off”"
-msgstr "Vypnúť"
+msgstr "Pod \"Vypnúť\""
 
+# AI generated
 #: src/prefs.js:157
 msgid "At the bottom"
-msgstr ""
+msgstr "Dole"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
@@ -375,15 +378,19 @@ msgstr ""
 "Nastavte polohu posuvníka vypnutia ako percento maximálneho času. Musí byť v "
 "rozsahu 0 a 100."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
 msgid "Activate timer action on slider change"
-msgstr ""
+msgstr "Aktivovať akciu časovača pri zmene posuvníka"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0."
 msgstr ""
+"Spustite časovač posunutím posuvníka na hodnotu väčšiu ako 0, alebo ho "
+"zastavte posunutím na 0."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
 msgid "Ramp-up of non-linear shutdown slider value"
@@ -402,27 +409,33 @@ msgstr "Zobraziť tlačidlo nastavenia"
 msgid "Show/hide settings button in widget."
 msgstr "Zobraziť/skryť tlačidlo nastavenia vo widgete."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
 #: src/ui/prefs.ui:399
 msgid "Show timer in power menu"
-msgstr ""
+msgstr "Zobraziť časovač v ponuke vypnutia"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
 msgid ""
 "Show/hide the shutdown timer in the power menu instead of a quick settings "
 "tile."
 msgstr ""
+"Zobraziť/skryť časovač vypnutia v ponuke vypnutia namiesto položky v "
+"rýchlych nastaveniach."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
-#, fuzzy
 msgid "Timer position in power menu"
-msgstr "Pozícia posuvníka prebudenia (v percentách)"
+msgstr "Pozícia časovača v ponuke vypnutia"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
 msgid ""
 "Where the timer is shown in the power menu: at the top, below \"Power Off\", "
 "or at the bottom."
 msgstr ""
+"Kde sa časovač zobrazuje v ponuke vypnutia: hore, pod \"Vypnúť\" alebo dole."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
 #: src/ui/prefs.ui:470
@@ -433,39 +446,45 @@ msgstr "Zobraziť posuvník vypnutia"
 msgid "Show/hide shutdown slider in widget."
 msgstr "Zobraziť/skryť posuvník vypnutia vo widgete."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
 #: src/ui/prefs.ui:422
-#, fuzzy
 msgid "Show shutdown time selection"
-msgstr "Výber absolútneho času vypnutia"
+msgstr "Zobraziť výber času vypnutia"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
-#, fuzzy
 msgid "Show/hide the shutdown time selection of the slider."
-msgstr "Výber absolútneho času vypnutia"
+msgstr "Zobraziť/skryť výber času vypnutia posuvníka."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
 #: src/ui/prefs.ui:446
-#, fuzzy
 msgid "Show shutdown toggle"
-msgstr "Zobraziť položky vypnutia"
+msgstr "Zobraziť prepínač vypnutia"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
 msgid ""
 "Show/hide the shutdown toggle everywhere, on its own switch line or next to "
 "the slider."
 msgstr ""
+"Zobraziť/skryť prepínač vypnutia všade, na vlastnom riadku prepínača alebo "
+"vedľa posuvníka."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
-#, fuzzy
 msgid "Move shutdown togggle next to slider"
-msgstr "Zobraziť posuvník vypnutia"
+msgstr "Presunúť prepínač vypnutia vedľa posuvníka"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle. Needs \"Show shutdown slider\"."
 msgstr ""
+"Presuňte prepínač vypnutia a tlačidlo nastavenia vedľa posuvníka a text "
+"výberu času do podtitulku ponuky. Vyžaduje \"Zobraziť posuvník vypnutia\"."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
 #: src/ui/prefs.ui:526
@@ -663,16 +682,19 @@ msgstr "Nelineárne škálovanie alebo 0 pre zakázanie"
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr "Maximálna hodnota časovača vypnutia (v minútach)"
 
+# AI generated
 #: src/ui/prefs.ui:237
-#, fuzzy
 msgid "Activate shutdown timer on slider change"
-msgstr "Výber absolútneho času vypnutia"
+msgstr "Aktivovať časovač vypnutia pri zmene posuvníka"
 
+# AI generated
 #: src/ui/prefs.ui:238
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0"
 msgstr ""
+"Spustite časovač posunutím posuvníka na hodnotu väčšiu ako 0, alebo ho "
+"zastavte posunutím na 0"
 
 #: src/ui/prefs.ui:260
 msgid "Toggle wake with timer action"
@@ -698,29 +720,34 @@ msgstr "Vzhľad"
 msgid "General"
 msgstr "Všeobecné"
 
+# AI generated
 #: src/ui/prefs.ui:400
 msgid "Show the timer in the power menu instead of a quick settings tile"
 msgstr ""
+"Zobraziť časovač v ponuke vypnutia namiesto položky v rýchlych nastaveniach"
 
+# AI generated
 #: src/ui/prefs.ui:411
 msgid "Position in power menu"
-msgstr ""
+msgstr "Pozícia v ponuke vypnutia"
 
 #: src/ui/prefs.ui:434
-#, fuzzy
 msgid "Absolute shutdown time selection"
 msgstr "Výber absolútneho času vypnutia"
 
+# AI generated
 #: src/ui/prefs.ui:482
-#, fuzzy
 msgid "Move shutdown toggle next to slider"
-msgstr "Zobraziť posuvník vypnutia"
+msgstr "Presunúť prepínač vypnutia vedľa posuvníka"
 
+# AI generated
 #: src/ui/prefs.ui:483
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle"
 msgstr ""
+"Presuňte prepínač vypnutia a tlačidlo nastavenia vedľa posuvníka a text "
+"výberu času do podtitulku ponuky"
 
 #: src/ui/prefs.ui:494
 msgid "Show shutdown items"
@@ -734,10 +761,8 @@ msgstr "Zobraziť položky zobúdzania"
 msgid "Absolute wake time selection"
 msgstr "Výber absolútneho času prebudenia"
 
-#, fuzzy
 #~ msgid "Absolute shutdown time"
 #~ msgstr "Výber absolútneho času vypnutia"
 
-#, fuzzy
 #~ msgid "Show shutdown time in menu header"
 #~ msgstr "Zobraziť posuvník vypnutia"

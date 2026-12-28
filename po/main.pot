@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer 56\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:54+0100\n"
+"POT-Creation-Date: 2026-12-27 23:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -236,11 +236,11 @@ msgctxt "WakeButtonText"
 msgid "%s after %s"
 msgstr ""
 
-#: src/modules/timer-controls.js:120
+#: src/modules/timer-controls.js:125
 msgid "Settings"
 msgstr ""
 
-#: src/modules/timer-controls.js:391
+#: src/modules/timer-controls.js:408
 #, javascript-format
 msgid "%s (protect)"
 msgstr ""

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer GNOME Shell Extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:54+0100\n"
+"POT-Creation-Date: 2026-12-27 23:15+0100\n"
 "PO-Revision-Date: 2022-04-07 22:13+0200\n"
 "Last-Translator: Daniel Neumann\n"
 "Language-Team: Roberto Alegro \"Kasama\"\n"
@@ -21,93 +21,112 @@ msgstr ""
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
+# AI generated
 #: src/dbus-service/action.js:188
 msgid "Suspend then Hibernate"
-msgstr ""
+msgstr "Suspender e depois hibernar"
 
+# AI generated
 #: src/dbus-service/action.js:189
 msgid "Hybrid Sleep"
-msgstr ""
+msgstr "Hibernação híbrida"
 
+# AI generated
 #: src/dbus-service/action.js:190
 msgid "Hibernate"
-msgstr ""
+msgstr "Hibernar"
 
+# AI generated
 #: src/dbus-service/action.js:191
 msgid "Halt"
-msgstr ""
+msgstr "Parar"
 
+# AI generated
 #: src/dbus-service/action.js:192
 msgid "Suspend"
-msgstr ""
+msgstr "Suspender"
 
+# AI generated
 #: src/dbus-service/action.js:193
 msgid "Power Off"
-msgstr ""
+msgstr "Desligar"
 
+# AI generated
 #: src/dbus-service/action.js:194
 msgid "Restart"
-msgstr ""
+msgstr "Reiniciar"
 
+# AI generated
 #: src/dbus-service/action.js:195 src/ui/prefs.ui:252 src/ui/prefs.ui:510
 msgid "Wake"
-msgstr ""
+msgstr "Despertar"
 
+# AI generated
 #: src/dbus-service/action.js:196
 msgid "No Wake"
-msgstr ""
+msgstr "Sem despertar"
 
+# AI generated
 #: src/dbus-service/action.js:202
 msgctxt "untiltext"
 msgid "suspend and hibernate"
-msgstr ""
+msgstr "suspensão e hibernação"
 
+# AI generated
 #: src/dbus-service/action.js:203
 msgctxt "untiltext"
 msgid "hybrid sleep"
-msgstr ""
+msgstr "hibernação híbrida"
 
+# AI generated
 #: src/dbus-service/action.js:204
 msgctxt "untiltext"
 msgid "hibernate"
-msgstr ""
+msgstr "hibernação"
 
+# AI generated
 #: src/dbus-service/action.js:205
 msgctxt "untiltext"
 msgid "halt"
-msgstr ""
+msgstr "parada"
 
+# AI generated
 #: src/dbus-service/action.js:206
 msgctxt "untiltext"
 msgid "suspend"
-msgstr ""
+msgstr "suspensão"
 
 #: src/dbus-service/action.js:207
 msgctxt "untiltext"
 msgid "shutdown"
 msgstr "desligamento"
 
+# AI generated
 #: src/dbus-service/action.js:208
 msgctxt "untiltext"
 msgid "reboot"
-msgstr ""
+msgstr "reinicialização"
 
+# AI generated
 #: src/dbus-service/action.js:209
 msgctxt "untiltext"
 msgid "wakeup"
-msgstr ""
+msgstr "despertar"
 
+# AI generated
 #: src/dbus-service/control.js:72
 msgid "Can not cancel root process!"
-msgstr ""
+msgstr "Não é possível cancelar o processo root!"
 
+# AI generated
 #: src/dbus-service/control.js:74
 msgid "CANCEL"
-msgstr ""
+msgstr "CANCELAR"
 
+# AI generated
 #: src/dbus-service/control.js:200
 msgid "Privileged script installation required!"
-msgstr ""
+msgstr "Instalação de script privilegiado necessária!"
 
 #: src/dbus-service/timer.js:105
 #, javascript-format
@@ -134,11 +153,13 @@ msgstr[1] "%s minutos"
 msgid "Shutdown Timer stopped"
 msgstr "Temporizador desativado"
 
+# AI generated
 #: src/dbus-service/timer.js:170
 #, javascript-format
 msgid "%s is not supported!"
-msgstr ""
+msgstr "%s não é suportado!"
 
+# AI generated
 #: src/dbus-service/timer.js:208 src/dbus-service/timer.js:278
 #, javascript-format
 msgctxt "Error"
@@ -146,515 +167,649 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"%s\n"
+"%s"
 
+# AI generated
 #: src/dbus-service/timer.js:208
 msgid "Wake action failed!"
-msgstr ""
+msgstr "Falha na ação de despertar!"
 
+# AI generated
 #: src/dbus-service/timer.js:220
 #, javascript-format
 msgid "Unknown shutdown action: \"%s\"!"
-msgstr ""
+msgstr "Ação de desligamento desconhecida: \"%s\"!"
 
+# AI generated
 #: src/dbus-service/timer.js:278
 msgid "Root mode protection failed!"
-msgstr ""
+msgstr "Falha na proteção do modo root!"
 
+# AI generated
 #: src/modules/install.js:32
 msgid "START"
-msgstr ""
+msgstr "INÍCIO"
 
+# AI generated
 #: src/modules/install.js:42
 msgid "END"
-msgstr ""
+msgstr "FIM"
 
+# AI generated
 #: src/modules/install.js:44
 msgid "FAIL"
-msgstr ""
+msgstr "FALHA"
 
+# AI generated
 #: src/modules/install.js:62
 msgid "install"
-msgstr ""
+msgstr "instalação"
 
+# AI generated
 #: src/modules/install.js:62
 msgid "uninstall"
-msgstr ""
+msgstr "desinstalação"
 
 #: src/modules/menu-item.js:73 src/modules/menu-item.js:174
 msgid "Shutdown Timer"
 msgstr "Temporizador de desligamento"
 
+# AI generated
 #: src/modules/menu-item.js:150
 msgid "now"
-msgstr ""
+msgstr "agora"
 
+# AI generated
 #: src/modules/schedule-info.js:48
 msgid "{durationString} until {untiltext}"
-msgstr "{durationString} até o {untiltext}"
+msgstr "{durationString} até {untiltext}"
 
+# AI generated
 #: src/modules/schedule-info.js:52
 msgid "{label} (sys)"
-msgstr ""
+msgstr "{label} (sys)"
 
+# AI generated
 #: src/modules/schedule-info.js:61
 msgctxt "absolute schedule notation"
 msgid "%a, %T"
-msgstr ""
+msgstr "%a, %T"
 
+# AI generated
 #: src/modules/schedule-info.js:129
 #, javascript-format
 msgid "%s sec"
 msgid_plural "%s secs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s segundo"
+msgstr[1] "%s segundos"
 
+# AI generated
 #: src/modules/schedule-info.js:133 src/modules/schedule-info.js:168
 #, javascript-format
 msgid "%s min"
 msgid_plural "%s mins"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s minuto"
+msgstr[1] "%s minutos"
 
+# AI generated
 #: src/modules/schedule-info.js:164 src/modules/schedule-info.js:185
 msgctxt "absolute time notation"
 msgid "%a, %R"
-msgstr ""
+msgstr "%a, %R"
 
+# AI generated
 #: src/modules/schedule-info.js:167
 #, javascript-format
 msgid "%s hr"
 msgid_plural "%s hrs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s hora"
+msgstr[1] "%s horas"
 
+# AI generated
 #: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s at %s"
-msgstr ""
+msgstr "%s às %s"
 
+# AI generated
 #: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s after %s"
-msgstr ""
+msgstr "%s após %s"
 
-#: src/modules/timer-controls.js:120
+#: src/modules/timer-controls.js:125
 msgid "Settings"
 msgstr "Configurações"
 
-#: src/modules/timer-controls.js:391
+# AI generated
+#: src/modules/timer-controls.js:408
 #, javascript-format
 msgid "%s (protect)"
-msgstr ""
+msgstr "%s (protegido)"
 
+# AI generated
 #: src/prefs.js:155
 msgid "At the top"
-msgstr ""
+msgstr "Em cima"
 
+# AI generated
 #: src/prefs.js:156
 msgid "Below “Power Off”"
-msgstr ""
+msgstr "Abaixo de “Desligar”"
 
+# AI generated
 #: src/prefs.js:157
 msgid "At the bottom"
-msgstr ""
+msgstr "Embaixo"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
 msgstr "Valor máximo do temporizador (em minutos)"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:14
 msgid ""
 "Set maximum selectable shutdown time of the slider (in minutes). Use only "
 "values greater zero."
 msgstr ""
+"Definir o tempo máximo selecionável do seletor de desligamento (em minutos). "
+"Use apenas valores maiores que zero."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:19
 msgid "Maximum wake time (in minutes)"
 msgstr "Valor máximo do temporizador (em minutos)"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:20
 msgid ""
 "Set maximum selectable wake time of the slider (in minutes). Use only values "
 "greater zero."
 msgstr ""
+"Definir o tempo máximo selecionável do seletor de despertar (em minutos). "
+"Use apenas valores maiores que zero."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:25
 msgid "Reference start time for shutdown"
-msgstr ""
+msgstr "Hora de início de referência para o desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:26
 msgid "Reference start time for shutdown either now or HH:MM"
-msgstr ""
+msgstr "Hora de início de referência para o desligamento, agora ou HH:MM"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:31
 msgid "Display shutdown time as absolute timestamp"
-msgstr ""
+msgstr "Mostrar a hora de desligamento como marca de tempo absoluta"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:32
 msgid "Display shutdown time as absolute timestamp \"HH:MM\""
-msgstr ""
+msgstr "Mostrar a hora de desligamento como marca de tempo absoluta \"HH:MM\""
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:37
 msgid "Reference start time for wake"
-msgstr ""
+msgstr "Hora de início de referência para o despertar"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:38
 msgid "Reference start time for wake either now, shutdown, or HH:MM"
 msgstr ""
+"Hora de início de referência para o despertar, agora, desligamento ou HH:MM"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:43
 msgid "Display wake time as absolute timestamp"
-msgstr ""
+msgstr "Mostrar a hora de despertar como marca de tempo absoluta"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:44
 msgid "Display wake time as absolute timestamp \"HH:MM\""
-msgstr ""
+msgstr "Mostrar a hora de despertar como marca de tempo absoluta \"HH:MM\""
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:49
 msgid "Automatically start and stop wake on shutdown timer toggle"
 msgstr ""
+"Iniciar e parar automaticamente o despertar ao alternar o temporizador de "
+"desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:50
 msgid ""
 "Enable/Disable the wake alarm when the shutdown timer is started/stopped."
 msgstr ""
+"Ativar/desativar o alarme de despertar quando o temporizador de desligamento "
+"for iniciado/parado."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:55
 msgid "Scheduled shutdown timestamp."
-msgstr ""
+msgstr "Marca de tempo do desligamento agendado."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:56
 msgid "Unix time in seconds of scheduled shutdown or -1 if disabled."
-msgstr ""
+msgstr "Tempo Unix em segundos do desligamento agendado ou -1 se desativado."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:61
 msgid "Wake slider position (in percent)"
 msgstr "Posição do seletor de despertar (em %)"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:62
 msgid ""
 "Set wake slider position as percent of the maximum time. Must be in range 0 "
 "and 100."
 msgstr ""
+"Definir a posição do seletor de despertar como porcentagem do tempo máximo. "
+"Deve estar no intervalo 0 a 100."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:67
 msgid "Ramp-up of non-linear wake slider value"
-msgstr ""
+msgstr "Aumento não linear do valor do seletor de despertar"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:68
 msgid "Exponential ramp-up for wake time slider"
-msgstr ""
+msgstr "Aumento exponencial para o seletor de tempo de despertar"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:73
 msgid "Shutdown slider position (in percent)"
 msgstr "Posição do seletor de desligamento (em %)"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:74
 msgid ""
 "Set shutdown slider position as percent of the maximum time. Must be in "
 "range 0 and 100."
 msgstr ""
+"Definir a posição do seletor de desligamento como porcentagem do tempo "
+"máximo. Deve estar no intervalo 0 a 100."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
 msgid "Activate timer action on slider change"
-msgstr ""
+msgstr "Ativar a ação do temporizador ao mudar o seletor"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0."
 msgstr ""
+"Iniciar o temporizador movendo o seletor para um valor maior que 0, ou pará-"
+"lo movendo-o para 0."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
 msgid "Ramp-up of non-linear shutdown slider value"
-msgstr ""
+msgstr "Aumento não linear do valor do seletor de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:86
 msgid "Exponential ramp-up for shutdown time slider"
-msgstr ""
+msgstr "Aumento exponencial para o seletor de tempo de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
 #: src/ui/prefs.ui:458
 msgid "Show settings button"
-msgstr ""
+msgstr "Mostrar o botão de configurações"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:92
 msgid "Show/hide settings button in widget."
-msgstr ""
+msgstr "Mostrar/ocultar o botão de configurações no widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
 #: src/ui/prefs.ui:399
 msgid "Show timer in power menu"
-msgstr ""
+msgstr "Mostrar o temporizador no menu Desligar"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
 msgid ""
 "Show/hide the shutdown timer in the power menu instead of a quick settings "
 "tile."
 msgstr ""
+"Mostrar/ocultar o temporizador de desligamento no menu Desligar em vez de um "
+"item das configurações rápidas."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
-#, fuzzy
 msgid "Timer position in power menu"
-msgstr "Posição do seletor de despertar (em %)"
+msgstr "Posição do temporizador no menu Desligar"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
 msgid ""
 "Where the timer is shown in the power menu: at the top, below \"Power Off\", "
 "or at the bottom."
 msgstr ""
+"Onde o temporizador é mostrado no menu Desligar: em cima, abaixo de "
+"\"Desligar\" ou embaixo."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
 #: src/ui/prefs.ui:470
 msgid "Show shutdown slider"
-msgstr ""
+msgstr "Mostrar o seletor de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
 msgid "Show/hide shutdown slider in widget."
-msgstr ""
+msgstr "Mostrar/ocultar o seletor de desligamento no widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
 #: src/ui/prefs.ui:422
-#, fuzzy
 msgid "Show shutdown time selection"
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Mostrar a seleção de hora de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
-#, fuzzy
 msgid "Show/hide the shutdown time selection of the slider."
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Mostrar/ocultar a seleção de hora de desligamento do seletor."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
 #: src/ui/prefs.ui:446
-#, fuzzy
 msgid "Show shutdown toggle"
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Mostrar o interruptor de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
 msgid ""
 "Show/hide the shutdown toggle everywhere, on its own switch line or next to "
 "the slider."
 msgstr ""
+"Mostrar/ocultar o interruptor de desligamento em toda parte, em sua própria "
+"linha de interruptor ou ao lado do seletor."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
-#, fuzzy
 msgid "Move shutdown togggle next to slider"
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Mover o interruptor de desligamento ao lado do seletor"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle. Needs \"Show shutdown slider\"."
 msgstr ""
+"Mover o interruptor de desligamento e o botão de configurações ao lado do "
+"seletor e do texto de seleção de hora, para o subtítulo do menu. Requer "
+"\"Mostrar o seletor de desligamento\"."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
 #: src/ui/prefs.ui:526
 msgid "Show wake slider"
-msgstr ""
+msgstr "Mostrar o seletor de despertar"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
 msgid "Show/hide wake slider in widget."
-msgstr ""
+msgstr "Mostrar/ocultar o seletor de despertar no widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:144
 msgid "Show all wake items"
-msgstr ""
+msgstr "Mostrar todos os itens de despertar"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
 msgid "Show/hide all wake items in widget."
-msgstr ""
+msgstr "Mostrar/ocultar todos os itens de despertar no widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:150
 #: src/ui/prefs.ui:386
 msgid "Show notification text boxes"
-msgstr ""
+msgstr "Mostrar as caixas de texto de notificação"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
 msgid "Show/hide notification text boxes on screen."
-msgstr ""
+msgstr "Mostrar/ocultar as caixas de texto de notificação na tela."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:156
 msgid "Root mode"
-msgstr ""
+msgstr "Modo root"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:157
 msgid ""
 "Set root mode on/off. In root mode powering off is done via 'pkexec' and "
 "'shutdown' terminal command."
 msgstr ""
+"Ativar/desativar o modo root. No modo root, o desligamento é feito pelos "
+"comandos de terminal 'pkexec' e 'shutdown'."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:162
 #: src/ui/prefs.ui:122
 msgid "Show end-session dialog"
-msgstr ""
+msgstr "Mostrar a caixa de diálogo de encerramento de sessão"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
 msgid ""
 "Show the end-session dialog for reboot and shutdown if screensaver is "
 "inactive."
 msgstr ""
+"Mostrar a caixa de diálogo de encerramento de sessão para reinicialização e "
+"desligamento se o protetor de tela estiver inativo."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:168
 msgid "Shown shutdown modes"
-msgstr ""
+msgstr "Modos de desligamento mostrados"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
 #: src/ui/prefs.ui:495
 msgid ""
 "Comma-separated shutdown modes which are shown in the popup menu (p: "
 "poweroff, s: suspend, r: reboot)"
 msgstr ""
+"Modos de desligamento separados por vírgula que são mostrados no menu pop-up "
+"(p: poweroff, s: suspend, r: reboot)"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:174
 #: src/ui/prefs.ui:116
 msgid "Use mode"
-msgstr ""
+msgstr "Modo usado"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:175
 #: src/ui/prefs.ui:117
 msgid "Mode to use for timer action"
-msgstr ""
+msgstr "Modo a usar para a ação do temporizador"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:180
 #: src/ui/prefs.ui:373
 msgid "Show shutdown indicator"
-msgstr ""
+msgstr "Mostrar o indicador de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:181
 #: src/ui/prefs.ui:374
 msgid "Shows the remaining time until shutdown action"
-msgstr ""
+msgstr "Mostra o tempo restante até a ação de desligamento"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:186
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:187
 msgid "Last selected page in the preferences."
-msgstr ""
+msgstr "Última página selecionada nas preferências."
 
+# AI generated
 #: src/tool/installer.sh:85
 msgid "Failed"
-msgstr ""
+msgstr "Falhou"
 
+# AI generated
 #: src/tool/installer.sh:87
 msgid "Success"
-msgstr ""
+msgstr "Sucesso"
 
+# AI generated
 #: src/tool/installer.sh:227 src/tool/installer.sh:234
 #: src/tool/installer.sh:239
 msgid "Installing"
-msgstr ""
+msgstr "Instalando"
 
+# AI generated
 #: src/tool/installer.sh:227 src/tool/installer.sh:263
 #: src/tool/installer.sh:291
 msgid "tool"
-msgstr ""
+msgstr "ferramenta"
 
+# AI generated
 #: src/tool/installer.sh:233
 msgid "Using legacy policykit install"
-msgstr ""
+msgstr "Usando a instalação legada do policykit"
 
+# AI generated
 #: src/tool/installer.sh:234 src/tool/installer.sh:270
 msgid "policykit action"
-msgstr ""
+msgstr "ação do policykit"
 
+# AI generated
 #: src/tool/installer.sh:239 src/tool/installer.sh:277
 #: src/tool/installer.sh:292
 msgid "policykit rule"
-msgstr ""
+msgstr "regra do policykit"
 
+# AI generated
 #: src/tool/installer.sh:263 src/tool/installer.sh:270
 #: src/tool/installer.sh:277 src/tool/installer.sh:282
 msgid "Uninstalling"
-msgstr ""
+msgstr "Desinstalando"
 
+# AI generated
 #: src/tool/installer.sh:264 src/tool/installer.sh:271
 #: src/tool/installer.sh:278 src/tool/installer.sh:285
 msgid "cannot remove"
-msgstr ""
+msgstr "não pode remover"
 
+# AI generated
 #: src/tool/installer.sh:287
 msgid "not installed at"
-msgstr ""
+msgstr "não instalado em"
 
+# AI generated
 #: src/ui/prefs.ui:63
 msgid "Install"
-msgstr ""
+msgstr "Instalar"
 
+# AI generated
 #: src/ui/prefs.ui:70
 msgid "Install/Uninstall privileges for this user"
-msgstr ""
+msgstr "Instalar/desinstalar privilégios para este usuário"
 
+# AI generated
 #: src/ui/prefs.ui:71
 msgid "Setup a privileged script and give user access via polkit"
-msgstr ""
+msgstr "Configurar um script privilegiado e dar acesso ao usuário via polkit"
 
+# AI generated
 #: src/ui/prefs.ui:82
 msgid "Install output"
-msgstr ""
+msgstr "Saída da instalação"
 
 #: src/ui/prefs.ui:109 src/ui/prefs.ui:418
 msgid "Shutdown"
 msgstr "Desligamento"
 
+# AI generated
 #: src/ui/prefs.ui:113 src/ui/prefs.ui:256
 msgid "Timer Action"
-msgstr ""
+msgstr "Ação do temporizador"
 
+# AI generated
 #: src/ui/prefs.ui:123
 msgid "Shown for reboot and shutdown if screensaver is inactive"
 msgstr ""
+"Mostrado para reinicialização e desligamento se o protetor de tela estiver "
+"inativo"
 
+# AI generated
 #: src/ui/prefs.ui:134
 msgid "Toggle root shutdown with shutdown timer"
-msgstr ""
+msgstr "Alternar o desligamento root com o temporizador de desligamento"
 
+# AI generated
 #: src/ui/prefs.ui:135
 msgid "Runs extra 'shutdown -P/-r' command for shutdown or reboot"
 msgstr ""
+"Executa o comando extra 'shutdown -P/-r' para desligamento ou reinicialização"
 
+# AI generated
 #: src/ui/prefs.ui:148 src/ui/prefs.ui:274
 msgid "Timer Input"
-msgstr ""
+msgstr "Entrada do temporizador"
 
+# AI generated
 #: src/ui/prefs.ui:151 src/ui/prefs.ui:277
 msgid "Reference start time"
-msgstr ""
+msgstr "Hora de início de referência"
 
+# AI generated
 #: src/ui/prefs.ui:152
 msgid "Options: now, HH:MM"
-msgstr ""
+msgstr "Opções: now, HH:MM (now: agora, HH: hora, MM: minuto)"
 
 #: src/ui/prefs.ui:165 src/ui/prefs.ui:183
 msgid "Shutdown slider position (in &#37;)"
 msgstr "Posição do seletor (em %)"
 
+# AI generated
 #: src/ui/prefs.ui:199 src/ui/prefs.ui:325
 msgid "Non-linear scaling or 0 to disable"
-msgstr ""
+msgstr "Escala não linear ou 0 para desativar"
 
 #: src/ui/prefs.ui:218
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr "Valor máximo do temporizador (em minutos)"
 
+# AI generated
 #: src/ui/prefs.ui:237
-#, fuzzy
 msgid "Activate shutdown timer on slider change"
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Ativar o temporizador de desligamento ao mudar o seletor"
 
+# AI generated
 #: src/ui/prefs.ui:238
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0"
 msgstr ""
+"Iniciar o temporizador movendo o seletor para um valor maior que 0, ou pará-"
+"lo movendo-o para 0"
 
+# AI generated
 #: src/ui/prefs.ui:260
 msgid "Toggle wake with timer action"
-msgstr ""
+msgstr "Alternar o despertar com a ação do temporizador"
 
+# AI generated
 #: src/ui/prefs.ui:278
 msgid "Options: now, shutdown, HH:MM"
 msgstr ""
+"Opções: now, shutdown, HH:MM (now: agora, shutdown: desligamento, HH: hora, "
+"MM: minuto)"
 
 #: src/ui/prefs.ui:291 src/ui/prefs.ui:309
 msgid "Wake slider position (in &#37;)"
@@ -664,51 +819,62 @@ msgstr "Posição do seletor (em %)"
 msgid "Maximum wake timer value (in minutes)"
 msgstr "Valor máximo do temporizador (em minutos)"
 
+# AI generated
 #: src/ui/prefs.ui:365
 msgid "Display"
-msgstr ""
+msgstr "Exibição"
 
+# AI generated
 #: src/ui/prefs.ui:369
 msgid "General"
-msgstr ""
+msgstr "Geral"
 
+# AI generated
 #: src/ui/prefs.ui:400
 msgid "Show the timer in the power menu instead of a quick settings tile"
 msgstr ""
+"Mostrar o temporizador no menu Desligar em vez de um item das configurações "
+"rápidas"
 
+# AI generated
 #: src/ui/prefs.ui:411
 msgid "Position in power menu"
-msgstr ""
+msgstr "Posição no menu Desligar"
 
+# AI generated
 #: src/ui/prefs.ui:434
-#, fuzzy
 msgid "Absolute shutdown time selection"
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Seleção absoluta de hora de desligamento"
 
+# AI generated
 #: src/ui/prefs.ui:482
-#, fuzzy
 msgid "Move shutdown toggle next to slider"
-msgstr "Valor máximo do temporizador (em minutos)"
+msgstr "Mover o interruptor de desligamento ao lado do seletor"
 
+# AI generated
 #: src/ui/prefs.ui:483
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle"
 msgstr ""
+"Mover o interruptor de desligamento e o botão de configurações ao lado do "
+"seletor e do texto de seleção de hora, para o subtítulo do menu"
 
+# AI generated
 #: src/ui/prefs.ui:494
 msgid "Show shutdown items"
-msgstr ""
+msgstr "Mostrar itens de desligamento"
 
+# AI generated
 #: src/ui/prefs.ui:514
 msgid "Show wake items"
-msgstr ""
+msgstr "Mostrar itens de despertar"
 
+# AI generated
 #: src/ui/prefs.ui:538
 msgid "Absolute wake time selection"
-msgstr ""
+msgstr "Seleção absoluta de hora de despertar"
 
-#, fuzzy
 #~ msgid "Absolute shutdown time"
 #~ msgstr "Valor máximo do temporizador (em minutos)"
 

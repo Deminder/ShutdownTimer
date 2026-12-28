@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer GNOME Shell Extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:54+0100\n"
+"POT-Creation-Date: 2026-12-27 23:15+0100\n"
 "PO-Revision-Date: 2022-04-07 22:08+0200\n"
 "Last-Translator: 绿色圣光 <lishaohui.qd@163.com>\n"
 "Language-Team: Chinese (Simplified) <>\n"
@@ -20,99 +20,119 @@ msgstr ""
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
+# AI generated
 #: src/dbus-service/action.js:188
 msgid "Suspend then Hibernate"
-msgstr ""
+msgstr "先挂起再休眠"
 
+# AI generated
 #: src/dbus-service/action.js:189
 msgid "Hybrid Sleep"
-msgstr ""
+msgstr "混合休眠"
 
+# AI generated
 #: src/dbus-service/action.js:190
 msgid "Hibernate"
-msgstr ""
+msgstr "休眠"
 
+# AI generated
 #: src/dbus-service/action.js:191
 msgid "Halt"
-msgstr ""
+msgstr "停机"
 
+# AI generated
 #: src/dbus-service/action.js:192
 msgid "Suspend"
-msgstr ""
+msgstr "挂起"
 
+# AI generated
 #: src/dbus-service/action.js:193
 msgid "Power Off"
-msgstr ""
+msgstr "关机"
 
+# AI generated
 #: src/dbus-service/action.js:194
 msgid "Restart"
-msgstr ""
+msgstr "重启"
 
+# AI generated
 #: src/dbus-service/action.js:195 src/ui/prefs.ui:252 src/ui/prefs.ui:510
 msgid "Wake"
-msgstr ""
+msgstr "唤醒"
 
+# AI generated
 #: src/dbus-service/action.js:196
 msgid "No Wake"
-msgstr ""
+msgstr "不唤醒"
 
+# AI generated
 #: src/dbus-service/action.js:202
 msgctxt "untiltext"
 msgid "suspend and hibernate"
-msgstr ""
+msgstr "挂起并休眠"
 
+# AI generated
 #: src/dbus-service/action.js:203
 msgctxt "untiltext"
 msgid "hybrid sleep"
-msgstr ""
+msgstr "混合休眠"
 
+# AI generated
 #: src/dbus-service/action.js:204
 msgctxt "untiltext"
 msgid "hibernate"
-msgstr ""
+msgstr "休眠"
 
+# AI generated
 #: src/dbus-service/action.js:205
 msgctxt "untiltext"
 msgid "halt"
-msgstr ""
+msgstr "停机"
 
+# AI generated
 #: src/dbus-service/action.js:206
 msgctxt "untiltext"
 msgid "suspend"
-msgstr ""
+msgstr "挂起"
 
 #: src/dbus-service/action.js:207
 msgctxt "untiltext"
 msgid "shutdown"
 msgstr "关机"
 
+# AI generated
 #: src/dbus-service/action.js:208
 msgctxt "untiltext"
 msgid "reboot"
-msgstr ""
+msgstr "重启"
 
+# AI generated
 #: src/dbus-service/action.js:209
 msgctxt "untiltext"
 msgid "wakeup"
-msgstr ""
+msgstr "唤醒"
 
+# AI generated
 #: src/dbus-service/control.js:72
 msgid "Can not cancel root process!"
-msgstr ""
+msgstr "无法取消 root 进程！"
 
+# AI generated
 #: src/dbus-service/control.js:74
 msgid "CANCEL"
-msgstr ""
+msgstr "取消"
 
+# AI generated
 #: src/dbus-service/control.js:200
 msgid "Privileged script installation required!"
-msgstr ""
+msgstr "需要安装特权脚本！"
 
+# AI generated
 #: src/dbus-service/timer.js:105
 #, javascript-format
 msgctxt "StartSchedulePopup"
 msgid "%s in %s"
-msgstr ""
+msgstr "%s 在 %s 后"
 
 #: src/dbus-service/timer.js:109 src/modules/schedule-info.js:127
 #: src/modules/schedule-info.js:188
@@ -131,11 +151,13 @@ msgstr[0] "%s分"
 msgid "Shutdown Timer stopped"
 msgstr "已取消定时关机"
 
+# AI generated
 #: src/dbus-service/timer.js:170
 #, javascript-format
 msgid "%s is not supported!"
-msgstr ""
+msgstr "不支持 %s！"
 
+# AI generated
 #: src/dbus-service/timer.js:208 src/dbus-service/timer.js:278
 #, javascript-format
 msgctxt "Error"
@@ -143,47 +165,58 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"%s\n"
+"%s"
 
+# AI generated
 #: src/dbus-service/timer.js:208
 msgid "Wake action failed!"
-msgstr ""
+msgstr "唤醒操作失败！"
 
+# AI generated
 #: src/dbus-service/timer.js:220
 #, javascript-format
 msgid "Unknown shutdown action: \"%s\"!"
-msgstr ""
+msgstr "未知的关机操作：\"%s\"！"
 
+# AI generated
 #: src/dbus-service/timer.js:278
 msgid "Root mode protection failed!"
-msgstr ""
+msgstr "root 模式保护失败！"
 
+# AI generated
 #: src/modules/install.js:32
 msgid "START"
-msgstr ""
+msgstr "开始"
 
+# AI generated
 #: src/modules/install.js:42
 msgid "END"
-msgstr ""
+msgstr "结束"
 
+# AI generated
 #: src/modules/install.js:44
 msgid "FAIL"
-msgstr ""
+msgstr "失败"
 
+# AI generated
 #: src/modules/install.js:62
 msgid "install"
-msgstr ""
+msgstr "安装"
 
+# AI generated
 #: src/modules/install.js:62
 msgid "uninstall"
-msgstr ""
+msgstr "卸载"
 
 #: src/modules/menu-item.js:73 src/modules/menu-item.js:174
 msgid "Shutdown Timer"
 msgstr "定时关机"
 
+# AI generated
 #: src/modules/menu-item.js:150
 msgid "now"
-msgstr ""
+msgstr "现在"
 
 #: src/modules/schedule-info.js:48
 msgid "{durationString} until {untiltext}"
@@ -193,10 +226,11 @@ msgstr "{durationString}钟之后将{untiltext}"
 msgid "{label} (sys)"
 msgstr "{label} （制）"
 
+# AI generated
 #: src/modules/schedule-info.js:61
 msgctxt "absolute schedule notation"
 msgid "%a, %T"
-msgstr ""
+msgstr "%a, %T"
 
 #: src/modules/schedule-info.js:129
 #, javascript-format
@@ -210,10 +244,11 @@ msgid "%s min"
 msgid_plural "%s mins"
 msgstr[0] "%s分"
 
+# AI generated
 #: src/modules/schedule-info.js:164 src/modules/schedule-info.js:185
 msgctxt "absolute time notation"
 msgid "%a, %R"
-msgstr ""
+msgstr "%a, %R"
 
 #: src/modules/schedule-info.js:167
 #, javascript-format
@@ -221,434 +256,518 @@ msgid "%s hr"
 msgid_plural "%s hrs"
 msgstr[0] "%s時"
 
+# AI generated
 #: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s at %s"
-msgstr ""
+msgstr "%s 在 %s"
 
+# AI generated
 #: src/modules/schedule-info.js:181
 #, javascript-format
 msgctxt "WakeButtonText"
 msgid "%s after %s"
-msgstr ""
+msgstr "%s 在 %s 之后"
 
-#: src/modules/timer-controls.js:120
+#: src/modules/timer-controls.js:125
 msgid "Settings"
 msgstr "设置"
 
-#: src/modules/timer-controls.js:391
+# AI generated
+#: src/modules/timer-controls.js:408
 #, javascript-format
 msgid "%s (protect)"
-msgstr ""
+msgstr "%s（保护）"
 
+# AI generated
 #: src/prefs.js:155
 msgid "At the top"
-msgstr ""
+msgstr "顶部"
 
+# AI generated
 #: src/prefs.js:156
 msgid "Below “Power Off”"
-msgstr ""
+msgstr "在“关机”下方"
 
+# AI generated
 #: src/prefs.js:157
 msgid "At the bottom"
-msgstr ""
+msgstr "底部"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
 msgstr "最大定时值（分钟）"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:14
 msgid ""
 "Set maximum selectable shutdown time of the slider (in minutes). Use only "
 "values greater zero."
-msgstr ""
+msgstr "设置关机滑块可选择的最大时间（分钟）。仅使用大于零的值。"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:19
 msgid "Maximum wake time (in minutes)"
 msgstr "最大定时值（分钟）"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:20
 msgid ""
 "Set maximum selectable wake time of the slider (in minutes). Use only values "
 "greater zero."
-msgstr ""
+msgstr "设置唤醒滑块可选择的最大时间（分钟）。仅使用大于零的值。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:25
 msgid "Reference start time for shutdown"
-msgstr ""
+msgstr "关机参考开始时间"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:26
 msgid "Reference start time for shutdown either now or HH:MM"
-msgstr ""
+msgstr "关机参考开始时间：现在或 HH:MM"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:31
 msgid "Display shutdown time as absolute timestamp"
-msgstr ""
+msgstr "将关机时间显示为绝对时间戳"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:32
 msgid "Display shutdown time as absolute timestamp \"HH:MM\""
-msgstr ""
+msgstr "将关机时间显示为绝对时间戳 \"HH:MM\""
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:37
 msgid "Reference start time for wake"
-msgstr ""
+msgstr "唤醒参考开始时间"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:38
 msgid "Reference start time for wake either now, shutdown, or HH:MM"
-msgstr ""
+msgstr "唤醒参考开始时间：现在、关机或 HH:MM"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:43
 msgid "Display wake time as absolute timestamp"
-msgstr ""
+msgstr "将唤醒时间显示为绝对时间戳"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:44
 msgid "Display wake time as absolute timestamp \"HH:MM\""
-msgstr ""
+msgstr "将唤醒时间显示为绝对时间戳 \"HH:MM\""
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:49
 msgid "Automatically start and stop wake on shutdown timer toggle"
-msgstr ""
+msgstr "切换定时关机时自动启动和停止唤醒"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:50
 msgid ""
 "Enable/Disable the wake alarm when the shutdown timer is started/stopped."
-msgstr ""
+msgstr "定时关机启动/停止时启用/停用唤醒闹钟。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:55
 msgid "Scheduled shutdown timestamp."
-msgstr ""
+msgstr "计划关机时间戳。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:56
 msgid "Unix time in seconds of scheduled shutdown or -1 if disabled."
-msgstr ""
+msgstr "计划关机的 Unix 时间（秒），如果停用则为 -1。"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:61
 msgid "Wake slider position (in percent)"
 msgstr "滑块位置（从 0 到 100 的百分比）"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:62
 msgid ""
 "Set wake slider position as percent of the maximum time. Must be in range 0 "
 "and 100."
-msgstr ""
+msgstr "将唤醒滑块位置设置为最大时间的百分比。必须在 0 到 100 的范围内。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:67
 msgid "Ramp-up of non-linear wake slider value"
-msgstr ""
+msgstr "唤醒滑块值的非线性增长"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:68
 msgid "Exponential ramp-up for wake time slider"
-msgstr ""
+msgstr "唤醒时间滑块的指数增长"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:73
 msgid "Shutdown slider position (in percent)"
 msgstr "滑块位置（从 0 到 100 的百分比）"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:74
 msgid ""
 "Set shutdown slider position as percent of the maximum time. Must be in "
 "range 0 and 100."
-msgstr ""
+msgstr "将关机滑块位置设置为最大时间的百分比。必须在 0 到 100 的范围内。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
 msgid "Activate timer action on slider change"
-msgstr ""
+msgstr "滑块改变时激活定时器操作"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0."
-msgstr ""
+msgstr "将滑块移至大于 0 的值以启动定时器，或移至 0 以停止。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
 msgid "Ramp-up of non-linear shutdown slider value"
-msgstr ""
+msgstr "关机滑块值的非线性增长"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:86
 msgid "Exponential ramp-up for shutdown time slider"
-msgstr ""
+msgstr "关机时间滑块的指数增长"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:91
 #: src/ui/prefs.ui:458
 msgid "Show settings button"
-msgstr ""
+msgstr "显示设置按钮"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:92
 msgid "Show/hide settings button in widget."
-msgstr ""
+msgstr "显示/隐藏小部件中的设置按钮。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
 #: src/ui/prefs.ui:399
 msgid "Show timer in power menu"
-msgstr ""
+msgstr "在关机菜单中显示定时器"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
 msgid ""
 "Show/hide the shutdown timer in the power menu instead of a quick settings "
 "tile."
-msgstr ""
+msgstr "在关机菜单中显示/隐藏定时关机，而不是快捷设置磁贴。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
-#, fuzzy
 msgid "Timer position in power menu"
-msgstr "滑块位置（从 0 到 100 的百分比）"
+msgstr "定时器在关机菜单中的位置"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
 msgid ""
 "Where the timer is shown in the power menu: at the top, below \"Power Off\", "
 "or at the bottom."
-msgstr ""
+msgstr "定时器在关机菜单中显示的位置：顶部、\"关机\"下方或底部。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
 #: src/ui/prefs.ui:470
 msgid "Show shutdown slider"
-msgstr ""
+msgstr "显示关机滑块"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:115
 msgid "Show/hide shutdown slider in widget."
-msgstr ""
+msgstr "显示/隐藏小部件中的关机滑块。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
 #: src/ui/prefs.ui:422
-#, fuzzy
 msgid "Show shutdown time selection"
-msgstr "最大定时值（分钟）"
+msgstr "显示关机时间选择"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
-#, fuzzy
 msgid "Show/hide the shutdown time selection of the slider."
-msgstr "最大定时值（分钟）"
+msgstr "显示/隐藏滑块的关机时间选择。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
 #: src/ui/prefs.ui:446
-#, fuzzy
 msgid "Show shutdown toggle"
-msgstr "最大定时值（分钟）"
+msgstr "显示关机开关"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
 msgid ""
 "Show/hide the shutdown toggle everywhere, on its own switch line or next to "
 "the slider."
-msgstr ""
+msgstr "到处显示/隐藏关机开关：在自己的开关行上或滑块旁边。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
-#, fuzzy
 msgid "Move shutdown togggle next to slider"
-msgstr "最大定时值（分钟）"
+msgstr "将关机开关移到滑块旁边"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle. Needs \"Show shutdown slider\"."
 msgstr ""
+"将关机开关和设置按钮移动到滑块和时间选择文本旁，移至菜单副标题。需要\"显示关"
+"机滑块\"。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
 #: src/ui/prefs.ui:526
 msgid "Show wake slider"
-msgstr ""
+msgstr "显示唤醒滑块"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:139
 msgid "Show/hide wake slider in widget."
-msgstr ""
+msgstr "显示/隐藏小部件中的唤醒滑块。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:144
 msgid "Show all wake items"
-msgstr ""
+msgstr "显示所有唤醒项"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:145
 msgid "Show/hide all wake items in widget."
-msgstr ""
+msgstr "显示/隐藏小部件中的所有唤醒项。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:150
 #: src/ui/prefs.ui:386
 msgid "Show notification text boxes"
-msgstr ""
+msgstr "显示通知文本框"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:151
 msgid "Show/hide notification text boxes on screen."
-msgstr ""
+msgstr "在屏幕上显示/隐藏通知文本框。"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:156
 msgid "Root mode"
 msgstr "root 模式"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:157
 msgid ""
 "Set root mode on/off. In root mode powering off is done via 'pkexec' and "
 "'shutdown' terminal command."
 msgstr ""
+"开启/关闭 root 模式。在 root 模式下，关机通过 'pkexec' 和 'shutdown' 终端命令"
+"完成。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:162
 #: src/ui/prefs.ui:122
 msgid "Show end-session dialog"
-msgstr ""
+msgstr "显示结束会话对话框"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:163
 msgid ""
 "Show the end-session dialog for reboot and shutdown if screensaver is "
 "inactive."
-msgstr ""
+msgstr "如果屏幕保护程序未活动，则显示重启和关机的结束会话对话框。"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:168
 msgid "Shown shutdown modes"
-msgstr ""
+msgstr "显示的关机模式"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:169
 #: src/ui/prefs.ui:495
 msgid ""
 "Comma-separated shutdown modes which are shown in the popup menu (p: "
 "poweroff, s: suspend, r: reboot)"
 msgstr ""
+"弹出菜单中显示的逗号分隔的关机模式（p: poweroff, s: suspend, r: reboot）"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:174
 #: src/ui/prefs.ui:116
 msgid "Use mode"
-msgstr ""
+msgstr "使用的模式"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:175
 #: src/ui/prefs.ui:117
 msgid "Mode to use for timer action"
-msgstr ""
+msgstr "定时器操作使用的模式"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:180
 #: src/ui/prefs.ui:373
 msgid "Show shutdown indicator"
-msgstr ""
+msgstr "显示关机指示器"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:181
 #: src/ui/prefs.ui:374
 msgid "Shows the remaining time until shutdown action"
-msgstr ""
+msgstr "显示直到关机操作的剩余时间"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:186
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:187
 msgid "Last selected page in the preferences."
-msgstr ""
+msgstr "首选项中选择的上一个页面。"
 
+# AI generated
 #: src/tool/installer.sh:85
 msgid "Failed"
-msgstr ""
+msgstr "失败"
 
+# AI generated
 #: src/tool/installer.sh:87
 msgid "Success"
-msgstr ""
+msgstr "成功"
 
+# AI generated
 #: src/tool/installer.sh:227 src/tool/installer.sh:234
 #: src/tool/installer.sh:239
 msgid "Installing"
-msgstr ""
+msgstr "安装中"
 
+# AI generated
 #: src/tool/installer.sh:227 src/tool/installer.sh:263
 #: src/tool/installer.sh:291
 msgid "tool"
-msgstr ""
+msgstr "工具"
 
+# AI generated
 #: src/tool/installer.sh:233
 msgid "Using legacy policykit install"
-msgstr ""
+msgstr "使用旧版 policykit 安装"
 
+# AI generated
 #: src/tool/installer.sh:234 src/tool/installer.sh:270
 msgid "policykit action"
-msgstr ""
+msgstr "policykit 操作"
 
+# AI generated
 #: src/tool/installer.sh:239 src/tool/installer.sh:277
 #: src/tool/installer.sh:292
 msgid "policykit rule"
-msgstr ""
+msgstr "policykit 规则"
 
+# AI generated
 #: src/tool/installer.sh:263 src/tool/installer.sh:270
 #: src/tool/installer.sh:277 src/tool/installer.sh:282
 msgid "Uninstalling"
-msgstr ""
+msgstr "卸载中"
 
+# AI generated
 #: src/tool/installer.sh:264 src/tool/installer.sh:271
 #: src/tool/installer.sh:278 src/tool/installer.sh:285
 msgid "cannot remove"
-msgstr ""
+msgstr "无法移除"
 
+# AI generated
 #: src/tool/installer.sh:287
 msgid "not installed at"
-msgstr ""
+msgstr "未安装于"
 
+# AI generated
 #: src/ui/prefs.ui:63
 msgid "Install"
-msgstr ""
+msgstr "安装"
 
+# AI generated
 #: src/ui/prefs.ui:70
 msgid "Install/Uninstall privileges for this user"
-msgstr ""
+msgstr "为此用户安装/卸载特权"
 
+# AI generated
 #: src/ui/prefs.ui:71
 msgid "Setup a privileged script and give user access via polkit"
-msgstr ""
+msgstr "设置特权脚本并通过 polkit 授予用户访问权限"
 
+# AI generated
 #: src/ui/prefs.ui:82
 msgid "Install output"
-msgstr ""
+msgstr "安装输出"
 
 #: src/ui/prefs.ui:109 src/ui/prefs.ui:418
 msgid "Shutdown"
 msgstr "关机"
 
+# AI generated
 #: src/ui/prefs.ui:113 src/ui/prefs.ui:256
 msgid "Timer Action"
-msgstr ""
+msgstr "定时器操作"
 
+# AI generated
 #: src/ui/prefs.ui:123
 msgid "Shown for reboot and shutdown if screensaver is inactive"
-msgstr ""
+msgstr "如果屏幕保护程序未活动，则为重启和关机显示"
 
+# AI generated
 #: src/ui/prefs.ui:134
 msgid "Toggle root shutdown with shutdown timer"
-msgstr ""
+msgstr "用定时关机切换 root 关机"
 
+# AI generated
 #: src/ui/prefs.ui:135
 msgid "Runs extra 'shutdown -P/-r' command for shutdown or reboot"
-msgstr ""
+msgstr "为关机或重启运行额外的 'shutdown -P/-r' 命令"
 
+# AI generated
 #: src/ui/prefs.ui:148 src/ui/prefs.ui:274
 msgid "Timer Input"
-msgstr ""
+msgstr "定时器输入"
 
+# AI generated
 #: src/ui/prefs.ui:151 src/ui/prefs.ui:277
 msgid "Reference start time"
-msgstr ""
+msgstr "参考开始时间"
 
+# AI generated
 #: src/ui/prefs.ui:152
 msgid "Options: now, HH:MM"
-msgstr ""
+msgstr "选项：now、HH:MM（now：现在，HH：时，MM：分）"
 
 #: src/ui/prefs.ui:165 src/ui/prefs.ui:183
 msgid "Shutdown slider position (in &#37;)"
 msgstr "滑块位置（从 0 到 100 的百分比）"
 
+# AI generated
 #: src/ui/prefs.ui:199 src/ui/prefs.ui:325
 msgid "Non-linear scaling or 0 to disable"
-msgstr ""
+msgstr "非线性缩放或 0 以停用"
 
 #: src/ui/prefs.ui:218
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr "最大定时值（分钟）"
 
+# AI generated
 #: src/ui/prefs.ui:237
-#, fuzzy
 msgid "Activate shutdown timer on slider change"
-msgstr "最大定时值（分钟）"
+msgstr "滑块改变时激活定时关机"
 
+# AI generated
 #: src/ui/prefs.ui:238
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0"
-msgstr ""
+msgstr "将滑块移至大于 0 的值以启动定时器，或移至 0 以停止"
 
+# AI generated
 #: src/ui/prefs.ui:260
 msgid "Toggle wake with timer action"
-msgstr ""
+msgstr "用定时器操作切换唤醒"
 
+# AI generated
 #: src/ui/prefs.ui:278
 msgid "Options: now, shutdown, HH:MM"
 msgstr ""
+"选项：now、shutdown、HH:MM（now：现在，shutdown：关机，HH：时，MM：分）"
 
 #: src/ui/prefs.ui:291 src/ui/prefs.ui:309
 msgid "Wake slider position (in &#37;)"
@@ -658,51 +777,58 @@ msgstr "滑块位置（从 0 到 100 的百分比）"
 msgid "Maximum wake timer value (in minutes)"
 msgstr "最大定时值（分钟）"
 
+# AI generated
 #: src/ui/prefs.ui:365
 msgid "Display"
-msgstr ""
+msgstr "显示"
 
+# AI generated
 #: src/ui/prefs.ui:369
 msgid "General"
-msgstr ""
+msgstr "常规"
 
+# AI generated
 #: src/ui/prefs.ui:400
 msgid "Show the timer in the power menu instead of a quick settings tile"
-msgstr ""
+msgstr "在关机菜单中显示定时器，而不是快捷设置磁贴"
 
+# AI generated
 #: src/ui/prefs.ui:411
 msgid "Position in power menu"
-msgstr ""
+msgstr "关机菜单中的位置"
 
+# AI generated
 #: src/ui/prefs.ui:434
-#, fuzzy
 msgid "Absolute shutdown time selection"
-msgstr "最大定时值（分钟）"
+msgstr "绝对关机时间选择"
 
+# AI generated
 #: src/ui/prefs.ui:482
-#, fuzzy
 msgid "Move shutdown toggle next to slider"
-msgstr "最大定时值（分钟）"
+msgstr "将关机开关移到滑块旁边"
 
+# AI generated
 #: src/ui/prefs.ui:483
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle"
-msgstr ""
+msgstr "将关机开关和设置按钮移动到滑块和时间选择文本旁，移至菜单副标题"
 
+# AI generated
 #: src/ui/prefs.ui:494
 msgid "Show shutdown items"
-msgstr ""
+msgstr "显示关机项"
 
+# AI generated
 #: src/ui/prefs.ui:514
 msgid "Show wake items"
-msgstr ""
+msgstr "显示唤醒项"
 
+# AI generated
 #: src/ui/prefs.ui:538
 msgid "Absolute wake time selection"
-msgstr ""
+msgstr "绝对唤醒时间选择"
 
-#, fuzzy
 #~ msgid "Absolute shutdown time"
 #~ msgstr "最大定时值（分钟）"
 
