@@ -1,0 +1,34 @@
+version = 1
+SPDX-PackageName = "ShutdownTimer"
+SPDX-PackageSupplier = "Deminder <tremminder@gmail.com>"
+SPDX-PackageDownloadLocation = "https://github.com/Deminder/ShutdownTimer"
+
+[[annotations]]
+path = ["po/**.po", "po/main.pot"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Translators"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "data/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 Deminder <tremminder@gmail.com>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "src/polkit/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 Deminder <tremminder@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "src/ui/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 Deminder <tremminder@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ".github/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 Deminder <tremminder@gmail.com>"
+SPDX-License-Identifier = "MIT"
