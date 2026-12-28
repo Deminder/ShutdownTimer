@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shutdown Timer GNOME Shell Extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:54+0100\n"
+"POT-Creation-Date: 2026-12-27 23:15+0100\n"
 "PO-Revision-Date: 2022-12-28 18:38+0100\n"
 "Last-Translator: Daniel Neumann\n"
 "Language-Team: GERMAN Jonatan Zeidler <jonatan_zeidler@gmx.de>\n"
@@ -138,6 +138,7 @@ msgstr "Ausschaltuhr gestoppt"
 msgid "%s is not supported!"
 msgstr "%s nicht unterstüzt!"
 
+# AI generated
 #: src/dbus-service/timer.js:208 src/dbus-service/timer.js:278
 #, javascript-format
 msgctxt "Error"
@@ -145,6 +146,8 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"%s\n"
+"%s"
 
 #: src/dbus-service/timer.js:208
 msgid "Wake action failed!"
@@ -191,14 +194,16 @@ msgstr "jetzt"
 msgid "{durationString} until {untiltext}"
 msgstr "{durationString} bis z. {untiltext}"
 
+# AI generated
 #: src/modules/schedule-info.js:52
 msgid "{label} (sys)"
-msgstr ""
+msgstr "{label} (sys)"
 
+# AI generated
 #: src/modules/schedule-info.js:61
 msgctxt "absolute schedule notation"
 msgid "%a, %T"
-msgstr ""
+msgstr "%a, %T"
 
 #: src/modules/schedule-info.js:129
 #, javascript-format
@@ -214,10 +219,11 @@ msgid_plural "%s mins"
 msgstr[0] "%s Min."
 msgstr[1] "%s Min."
 
+# AI generated
 #: src/modules/schedule-info.js:164 src/modules/schedule-info.js:185
 msgctxt "absolute time notation"
 msgid "%a, %R"
-msgstr ""
+msgstr "%a, %R"
 
 #: src/modules/schedule-info.js:167
 #, javascript-format
@@ -238,27 +244,29 @@ msgctxt "WakeButtonText"
 msgid "%s after %s"
 msgstr "%s in %s"
 
-#: src/modules/timer-controls.js:120
+#: src/modules/timer-controls.js:125
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/modules/timer-controls.js:391
+#: src/modules/timer-controls.js:408
 #, javascript-format
 msgid "%s (protect)"
 msgstr "%s (sicher)"
 
+# AI generated
 #: src/prefs.js:155
 msgid "At the top"
-msgstr ""
+msgstr "Oben"
 
+# AI generated
 #: src/prefs.js:156
-#, fuzzy
 msgid "Below “Power Off”"
-msgstr "Ausschalten"
+msgstr "Unter \"Ausschalten\""
 
+# AI generated
 #: src/prefs.js:157
 msgid "At the bottom"
-msgstr ""
+msgstr "Unten"
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:13
 msgid "Maximum shutdown time (in minutes)"
@@ -371,15 +379,19 @@ msgstr ""
 "Setze Ausschalt-Schieberegler-Position in Prozent der maximalen Zeit. Wert "
 "muss im Bereich von 0 bis 100 liegen."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:79
 msgid "Activate timer action on slider change"
-msgstr ""
+msgstr "Aktiviere Timer-Aktion bei Schieberegler-Änderung"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:80
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0."
 msgstr ""
+"Starte den Timer durch Verschieben des Schiebereglers auf einen Wert größer "
+"als 0 oder stoppe ihn durch Verschieben auf 0."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:85
 msgid "Ramp-up of non-linear shutdown slider value"
@@ -399,27 +411,34 @@ msgstr "Zeige Einstellungsbutton"
 msgid "Show/hide settings button in widget."
 msgstr "Zeige/verberge Einstellungsbutton im Widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:97
 #: src/ui/prefs.ui:399
 msgid "Show timer in power menu"
-msgstr ""
+msgstr "Zeige Timer im Ausschalten-Menü"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:98
 msgid ""
 "Show/hide the shutdown timer in the power menu instead of a quick settings "
 "tile."
 msgstr ""
+"Zeige/verberge die Ausschaltuhr im Ausschalten-Menü anstelle einer Kachel in "
+"den Schnelleinstellungen."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:108
-#, fuzzy
 msgid "Timer position in power menu"
-msgstr "Standardposition des Wecker-Schiebereglers (in %)"
+msgstr "Timer-Position im Ausschalten-Menü"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:109
 msgid ""
 "Where the timer is shown in the power menu: at the top, below \"Power Off\", "
 "or at the bottom."
 msgstr ""
+"Wo der Timer im Ausschalten-Menü angezeigt wird: oben, unter \"Ausschalten\" "
+"oder unten."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:114
 #: src/ui/prefs.ui:470
@@ -430,39 +449,46 @@ msgstr "Zeige Ausschalt-Schieber"
 msgid "Show/hide shutdown slider in widget."
 msgstr "Zeige/verberge Ausschalt-Minuten-Schieber im Widget."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:120
 #: src/ui/prefs.ui:422
-#, fuzzy
 msgid "Show shutdown time selection"
-msgstr "Absolute Ausschalt-Zeit-Auswahl"
+msgstr "Zeige Ausschalt-Zeit-Auswahl"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:121
-#, fuzzy
 msgid "Show/hide the shutdown time selection of the slider."
-msgstr "Absolute Ausschalt-Zeit-Auswahl"
+msgstr "Zeige/verberge die Ausschalt-Zeit-Auswahl des Schiebereglers."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:126
 #: src/ui/prefs.ui:446
-#, fuzzy
 msgid "Show shutdown toggle"
-msgstr "Zeige Ausschaltoptionen"
+msgstr "Zeige Ausschalt-Schalter"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:127
 msgid ""
 "Show/hide the shutdown toggle everywhere, on its own switch line or next to "
 "the slider."
 msgstr ""
+"Zeige/verberge den Ausschalt-Schalter überall, in einer eigenen "
+"Schalterzeile oder neben dem Schieberegler."
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:132
-#, fuzzy
 msgid "Move shutdown togggle next to slider"
-msgstr "Zeige Ausschalt-Schieber"
+msgstr "Verschiebe Ausschalt-Schalter neben Schieberegler"
 
+# AI generated
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:133
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle. Needs \"Show shutdown slider\"."
 msgstr ""
+"Verschiebe Ausschalt-Schalter und Einstellungsbutton neben Schieberegler und "
+"Zeitauswahltext in den Menü-Untertitel. Benötigt \"Zeige Ausschalt-"
+"Schieber\"."
 
 #: src/schemas/org.gnome.shell.extensions.shutdowntimer-deminder.gschema.xml:138
 #: src/ui/prefs.ui:526
@@ -661,16 +687,19 @@ msgstr "Nicht-lineare Skalierung oder 0 für linear"
 msgid "Maximum shutdown timer value (in minutes)"
 msgstr "Maximaler Ausschalt-Uhrenwert (in Minuten)"
 
+# AI generated
 #: src/ui/prefs.ui:237
-#, fuzzy
 msgid "Activate shutdown timer on slider change"
-msgstr "Absolute Ausschalt-Zeit-Auswahl"
+msgstr "Aktiviere Ausschaltuhr bei Schieberegler-Änderung"
 
+# AI generated
 #: src/ui/prefs.ui:238
 msgid ""
 "Start the timer by moving the slider to a value greater than 0, or stop it "
 "by moving it to 0"
 msgstr ""
+"Starte den Timer durch Verschieben des Schiebereglers auf einen Wert größer "
+"als 0 oder stoppe ihn durch Verschieben auf 0"
 
 #: src/ui/prefs.ui:260
 msgid "Toggle wake with timer action"
@@ -698,29 +727,35 @@ msgstr "Anzeige"
 msgid "General"
 msgstr "Allgemein"
 
+# AI generated
 #: src/ui/prefs.ui:400
 msgid "Show the timer in the power menu instead of a quick settings tile"
 msgstr ""
+"Im Ausschalten-Menü anstelle einer Kachel in den Schnelleinstellungen "
+"angezeigt"
 
+# AI generated
 #: src/ui/prefs.ui:411
 msgid "Position in power menu"
-msgstr ""
+msgstr "Position im Ausschalten-Menü"
 
 #: src/ui/prefs.ui:434
-#, fuzzy
 msgid "Absolute shutdown time selection"
 msgstr "Absolute Ausschalt-Zeit-Auswahl"
 
+# AI generated
 #: src/ui/prefs.ui:482
-#, fuzzy
 msgid "Move shutdown toggle next to slider"
-msgstr "Zeige Ausschalt-Schieber"
+msgstr "Verschiebe Ausschalt-Schalter neben Schieberegler"
 
+# AI generated
 #: src/ui/prefs.ui:483
 msgid ""
 "Move the shutdown toggle and settings button next to the slider and the time "
 "selection text to the menu subtitle"
 msgstr ""
+"Verschiebe Ausschalt-Schalter und Einstellungsbutton neben Schieberegler und "
+"Zeitauswahltext in den Menü-Untertitel"
 
 #: src/ui/prefs.ui:494
 msgid "Show shutdown items"
@@ -734,11 +769,9 @@ msgstr "Zeige Wecker-Optionen"
 msgid "Absolute wake time selection"
 msgstr "Absolute Weck-Zeit-Auswahl"
 
-#, fuzzy
 #~ msgid "Absolute shutdown time"
 #~ msgstr "Absolute Ausschalt-Zeit-Auswahl"
 
-#, fuzzy
 #~ msgid "Show shutdown time in menu header"
 #~ msgstr "Zeige Ausschalt-Schieber"
 
