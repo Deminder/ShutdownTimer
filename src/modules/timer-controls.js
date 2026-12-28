@@ -35,12 +35,13 @@ const APPLY_DELAY_MS = 700;
  *
  * @param {object} settings the extension settings
  * @param {string} settingsPrefix `shutdown` or `wake`
+ * @param {boolean} [activate] whether clicking the item activates it
  * @returns {Array} the menu item and its slider
  */
-export function createSliderItem(settings, settingsPrefix) {
+export function createSliderItem(settings, settingsPrefix, activate = false) {
   const valueName = `${settingsPrefix}-slider-value`;
   const sliderValue = settings.get_double(valueName) / 100.0;
-  const item = new PopupMenu.PopupBaseMenuItem({ activate: false });
+  const item = new PopupMenu.PopupBaseMenuItem({ activate });
   const sliderIcon = new St.Icon({
     icon_name:
       settingsPrefix === 'wake' ? 'alarm-symbolic' : 'system-shutdown-symbolic',
@@ -82,7 +83,11 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
     this.sliderItems = {};
     this.sliders = {};
     ['shutdown', 'wake'].forEach(prefix => {
-      const [item, slider] = createSliderItem(settings, prefix);
+      const [item, slider] = createSliderItem(
+        settings,
+        prefix,
+        prefix === 'shutdown'
+      );
       this.sliderItems[prefix] = item;
       this.sliders[prefix] = slider;
     });
@@ -136,6 +141,18 @@ export class TimerControls extends PopupMenu.PopupMenuSection {
       }
     };
     this.addMenuItem(this.sliderItems['shutdown']);
+    // Toggle the shutdown timer when the slider row is clicked, without
+    // closing the menu. The slider is drag-only and the settings button
+    // opens the preferences, so clicks on them must not toggle.
+    this.sliderItems['shutdown'].activate = event => {
+      const source = event?.get_source?.();
+      if (
+        source === this.sliders['shutdown'] ||
+        source === this.switcherSettingsButton
+      )
+        return;
+      this.switcher.toggle();
+    };
 
     this.modeItems = Object.keys(ACTIONS).map(action => {
       const modeItem = new PopupMenu.PopupMenuItem(actionLabel(action));
